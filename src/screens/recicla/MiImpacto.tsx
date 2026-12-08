@@ -58,7 +58,7 @@ export default function MiImpacto({ onWrapped, onPremios }: { onWrapped: () => v
           </div>
         </div>
       )}
-      <p className="chico suave">Cada kilo entregado da 10 puntos. Promedio de 1.1 kg de basura por persona al día en Morelos (dato por confirmar).</p>
+      <p className="chico suave">Cada kilo entregado da 10 puntos. En Cuernavaca cada persona genera en promedio 1.1 kg de basura al día (Plan de Acción Climática Municipal).</p>
     </RequiereCuenta>
   )
 }

@@ -61,7 +61,7 @@ const FILAS: Fila[] = [
   ['Juguete de plástico roto', 'juguete', 'no_valorizable', 'Si funciona, regálalo.'],
   // Especiales (acopio)
   ['Pila', 'pilas|bateria|baterias|pila de reloj', 'especial', 'Nunca a la basura: llévalas a un punto de "Ponte Pilas".'],
-  ['Celular o cargador', 'celular|cargador|cable|audifonos|electronico|computadora|tablet', 'especial', 'Electrónicos van a acopio especial o Reciclatón.'],
+  ['Celular o cargador', 'celular|cargador|cable|audifonos|electronico|computadora|tablet', 'especial', 'Electrónicos van a acopio especial o al Reciclatrón.'],
   ['Foco o lámpara', 'foco|lampara|foco ahorrador|tubo fluorescente', 'especial', 'Contienen mercurio: acopio especial.'],
   ['Llanta', 'llanta|neumatico|cámara de llanta', 'especial', 'Llévala al Llantatón.'],
   ['Medicamento caducado', 'medicina|pastillas|jarabe|medicamento', 'especial', 'Hay contenedores especiales en farmacias.'],

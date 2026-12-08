@@ -17,20 +17,20 @@ export type PuntoAcopio = {
 export const PUNTOS_BASE: PuntoAcopio[] = [
   {
     id: 'base-1', nombre: 'Unidad Universitaria de Acopio de Residuos (UAEM)', lat: 18.9813, lng: -99.2362,
-    recibe: ['PET', 'papel y cartón', 'vidrio', 'aluminio', 'plásticos 2 y 4'], horario: 'Lunes a viernes, horario de oficina',
+    recibe: ['PET', 'papel y cartón', 'vidrio', 'aluminio', 'plásticos 2 y 4'], horario: 'Lunes a viernes, 9:00 a 16:00',
     tipo: 'fijo', fecha_inicio: null, fecha_fin: null, programa: 'Coordinación de Desarrollo Sustentable UAEM',
     direccion: 'Campus Chamilpa, Cuernavaca', por_confirmar: true,
   },
   {
     id: 'base-2', nombre: 'Planta Universitaria de Compostaje (UAEM)', lat: 18.9795, lng: -99.239,
-    recibe: ['orgánicos (podas, frutas y verduras)'], horario: 'Pregunta antes de llevar',
+    recibe: ['orgánicos (podas, frutas y verduras)'], horario: 'Lunes a viernes 8:00 a 20:00, sábado 8:00 a 14:00',
     tipo: 'fijo', fecha_inicio: null, fecha_fin: null, programa: 'Coordinación de Desarrollo Sustentable UAEM',
     direccion: 'Campus Chamilpa, Cuernavaca', por_confirmar: true,
   },
   {
-    id: 'base-3', nombre: 'Reciclatón Parque Chapultepec (mayo 2026)', lat: 18.9196, lng: -99.2149,
+    id: 'base-3', nombre: 'Reciclatrón Parque Chapultepec (mayo 2026)', lat: 18.9196, lng: -99.2149,
     recibe: ['electrónicos', 'PET', 'papel', 'vidrio'], horario: 'Fines de semana 11:00 a 17:00 (sábados más corto)',
-    tipo: 'evento', fecha_inicio: '2026-05-01', fecha_fin: '2026-05-31', programa: 'Reciclatón · Secretaría de Desarrollo Sustentable',
+    tipo: 'evento', fecha_inicio: '2026-05-01', fecha_fin: '2026-05-31', programa: 'Reciclatrón · Secretaría de Desarrollo Sustentable',
     direccion: 'Parque Estatal Barranca de Chapultepec, Cuernavaca', por_confirmar: true,
   },
 ]

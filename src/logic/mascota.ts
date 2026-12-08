@@ -48,9 +48,9 @@ export const CONSEJOS = [
   'Enjuaga y aplasta tus botellas: ocupan menos y se reciclan mejor.',
   'El unicel casi no se recicla. Lleva tu termo y evítalo.',
   'En la UAEM el bote verde es solo para frutas y verduras.',
-  'Las pilas nunca van a la basura: busca un punto de Ponte Pilas.',
+  'Las pilas nunca van a la basura: busca un contenedor de Ponte las Pilas.',
   'Si la basura se queda junto a la barranca y llueve, termina en el agua. ¡Repórtalo!',
-  'Morelos genera más de 2 mil toneladas de basura al día. Separar sí cambia las cosas.',
+  'Morelos genera unas 2,171 toneladas de basura al día. Separar sí cambia las cosas.',
 ]
 
 /** Pone la prenda si no la trae, o se la quita si ya la trae. Sin duplicados, orden estable. */

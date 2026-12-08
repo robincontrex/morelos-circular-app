@@ -27,9 +27,9 @@ test('redondear a 3 decimales', () => {
   expect(redondear({ lat: 18.92345, lng: -99.23456 })).toEqual({ lat: 18.923, lng: -99.235 })
 })
 
-test('Cuernavaca tiene teléfono por confirmar', () => {
+test('Cuernavaca tiene teléfono confirmado por el Ayuntamiento', () => {
   const t = telefonoMunicipio('Cuernavaca')!
-  expect(t.porConfirmar).toBe(true)
+  expect(t.porConfirmar).toBe(false)
   expect(t.telefono).toBe('777 310 00 00')
   expect(telefonoMunicipio('Municipio Inventado')).toBeNull()
 })

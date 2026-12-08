@@ -1,6 +1,6 @@
 export const PUNTOS_POR_KG = 10
 export const KG_POR_BOTELLA = 0.025
-export const KG_PERSONA_DIA = 1.1 // Plan Estatal de Desarrollo 2025-2030 (por confirmar)
+export const KG_PERSONA_DIA = 1.1 // Cuernavaca: 469 t/día, 1.10 kg/hab/día (Plan de Acción Climática Municipal)
 
 export type Insignia = { nombre: string; icono: string; descripcion: string }
 

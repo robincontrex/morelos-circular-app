@@ -33,7 +33,7 @@ export const GUIAS: Record<CategoriaPropuesta, Guia> = {
   },
   barranca: {
     autoridad: 'Ayuntamiento de tu municipio; si no responde, PROPAEM; si es dentro del cauce, CONAGUA',
-    oficina: 'Oficialía de partes del Ayuntamiento; después PROPAEM o la oficina de CONAGUA en Morelos',
+    oficina: 'Oficialía de partes del Ayuntamiento; después PROPAEM (777 317 55 99) o la oficina de CONAGUA en Morelos',
     que_llevar: [...LLEVAR_BASE, 'Ubicación de la barranca y si hay agua corriendo'],
     que_pedir: 'Limpiar la barranca, evitar que se siga tirando basura y vigilar el cauce. Puedes pedir reserva de identidad (LGEEPA art. 190).',
     sugerir_ayudante: true, por_confirmar: true,
