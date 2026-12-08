@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Mascota, { type AccionBugui } from '../../components/Mascota'
 import { useSesion } from '../../lib/auth'
 import { configurado, SIN_CONEXION, supabase } from '../../lib/supabase'
@@ -17,6 +17,8 @@ export default function DaleDeComer({ contexto, etapa, puesto, onComio }: Props)
   const [nota, setNota] = useState<string | null>(null)
   const [respondido, setRespondido] = useState(false)
   const botes = botesDelJuego(contexto)
+  // Cada pregunta tiene su número: una respuesta del servidor que llega tarde no se pega a la siguiente
+  const jugada = useRef(0)
 
   async function elegir(i: number) {
     if (respondido) return
@@ -30,7 +32,9 @@ export default function DaleDeComer({ contexto, etapa, puesto, onComio }: Props)
       onComio()
       return
     }
+    const esta = jugada.current
     const { data, error } = await supabase.rpc('dar_de_comer')
+    if (esta !== jugada.current) return
     if (error) {
       setNota(error.message.includes('comió mucho') ? 'Bugui ya comió mucho hoy, regresa mañana.' : SIN_CONEXION)
       return
@@ -41,6 +45,7 @@ export default function DaleDeComer({ contexto, etapa, puesto, onComio }: Props)
   }
 
   function otro() {
+    jugada.current += 1
     setResiduo((r) => residuoAlAzar(Math.random, r.nombre))
     setMensaje(null); setNota(null); setRespondido(false); setAccion('nada')
   }

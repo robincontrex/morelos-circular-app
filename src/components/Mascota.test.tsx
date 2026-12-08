@@ -35,3 +35,13 @@ test('hambre alta pone cara triste', () => {
   const { container } = render(<Mascota animo="feliz" hambre={80} />)
   expect(container.querySelector('[data-capa="boca"]')!.getAttribute('data-forma')).toBe('triste')
 })
+
+test('saludo levanta el brazo aunque no haya animación', () => {
+  const { container } = render(<Mascota pose="saludo" animar={false} />)
+  expect(container.querySelector('[data-capa="brazo-der"]')!.getAttribute('transform')).toMatch(/rotate\(14 /)
+})
+
+test('pose normal no levanta el brazo', () => {
+  const { container } = render(<Mascota pose="normal" animar={false} />)
+  expect(container.querySelector('[data-capa="brazo-der"]')!.getAttribute('transform')).toBeNull()
+})

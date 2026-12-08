@@ -99,9 +99,12 @@ export default function Mascota({
           <path d="M52 132 Q30 120 30 100 Q30 92 38 92 Q46 94 50 106 L60 124 Z" fill={`url(#${g('cuerpo')})`} stroke={C.contorno} strokeWidth="3" strokeLinejoin="round" />
           <path d="M36 100 q2 -4 6 -2" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.8" fill="none" />
         </g>
-        <g data-capa="brazo-der" className={saluda ? 'bugui-brazo-der bugui-saluda-brazo' : 'bugui-brazo-der'}>
-          <path d="M148 132 Q170 120 170 100 Q170 92 162 92 Q154 94 150 106 L140 124 Z" fill={`url(#${g('cuerpo')})`} stroke={C.contorno} strokeWidth="3" strokeLinejoin="round" />
-          <path d="M158 100 q4 -2 6 2" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.8" fill="none" />
+        {/* el brazo de saludo queda levantado aunque no haya animación (imagen de Wrapped, movimiento reducido) */}
+        <g data-capa="brazo-der" transform={saluda ? 'rotate(14 144 128)' : undefined}>
+          <g className={saluda ? 'bugui-brazo-der bugui-saluda-brazo' : 'bugui-brazo-der'}>
+            <path d="M148 132 Q170 120 170 100 Q170 92 162 92 Q154 94 150 106 L140 124 Z" fill={`url(#${g('cuerpo')})`} stroke={C.contorno} strokeWidth="3" strokeLinejoin="round" />
+            <path d="M158 100 q4 -2 6 2" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.8" fill="none" />
+          </g>
         </g>
 
         {/* cuerpo de botella */}
@@ -189,6 +192,8 @@ export default function Mascota({
           )}
         </g>
 
+        {/* tapa, sombreros y flores: bajados para que la tapa quede sobre la cabeza como en el dibujo */}
+        <g transform="translate(0 9)">
         {/* tapa inclinada */}
         <g data-capa="tapa" transform="rotate(-10 100 62)">
           <rect x="76" y="50" width="48" height="24" rx="7" fill={`url(#${g('tapa')})`} stroke={C.tinta} strokeWidth="3" />
@@ -228,6 +233,8 @@ export default function Mascota({
             <Flor x={98} y={30} r={0.75} />
           </g>
         )}
+
+        </g>
 
         {/* megáfono para Participa */}
         {pose === 'megafono' && (

@@ -127,7 +127,8 @@ details summary { list-style: none; }
 details summary::-webkit-details-marker { display: none; }
 
 /* ───── Bugui ───── */
-.bugui [data-capa], .bugui [data-accesorio], .bugui .bugui-todo { transform-box: fill-box; }
+/* Solo las capas que se animan: las que ya traen transform en el SVG (tapa, sombreros, brazo de saludo) se quedan con su caja normal */
+.bugui-todo, .bugui-sombra, .bugui-parpados, .bugui-flor, .bugui-brazo-izq, .bugui-brazo-der, .bugui-boca, .bugui-cuerpo { transform-box: fill-box; }
 .bugui-parpados { transform: scaleY(0); transform-origin: 50% 0%; }
 .bugui-todo { transform-origin: 50% 100%; }
 @keyframes bugui-flota-k { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
