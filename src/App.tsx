@@ -1,5 +1,7 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import NavInferior from './components/NavInferior'
+import { ProveedorSesion } from './lib/auth'
+import Perfil from './screens/perfil/Perfil'
 
 function Proximamente({ titulo }: { titulo: string }) {
   return (
@@ -12,6 +14,7 @@ function Proximamente({ titulo }: { titulo: string }) {
 
 export default function App() {
   return (
+    <ProveedorSesion>
     <HashRouter>
       <Routes>
         <Route path="/" element={<Navigate to="/inicio" replace />} />
@@ -20,11 +23,12 @@ export default function App() {
         <Route path="/recicla" element={<Proximamente titulo="Recicla" />} />
         <Route path="/participa" element={<Proximamente titulo="Participa" />} />
         <Route path="/vigila" element={<Proximamente titulo="Vigila" />} />
-        <Route path="/perfil" element={<Proximamente titulo="Perfil" />} />
+        <Route path="/perfil" element={<Perfil />} />
         <Route path="/panel" element={<Proximamente titulo="Panel" />} />
         <Route path="*" element={<Navigate to="/inicio" replace />} />
       </Routes>
       <NavInferior />
     </HashRouter>
+    </ProveedorSesion>
   )
 }

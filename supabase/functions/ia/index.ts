@@ -1,0 +1,56 @@
+// Supabase Edge Function "ia": guarda la clave de Gemini en el servidor.
+// Acciones: clasificar (qué es y en qué categoría va) y leerFecha (fecha del sello del acuse).
+const CATEGORIAS = ['organico', 'papel', 'valorizable', 'pet', 'no_valorizable', 'especial']
+const MODELO = 'gemini-2.5-flash'
+
+const cors = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+}
+
+const PROMPTS: Record<string, string> = {
+  clasificar: `Eres experto en separación de residuos en Morelos, México. Mira la foto e identifica el objeto principal que la persona quiere tirar.
+Responde SOLO JSON: {"objeto": "<nombre corto en español, ej. 'botella de agua'>", "categoria": "<una de: ${CATEGORIAS.join(', ')}>"}.
+Reglas: organico = solo restos de frutas, verduras, hojas o café (sin carne ni grasa); papel = papel y cartón limpios; pet = botellas o vasos de PET transparente;
+valorizable = vidrio, aluminio, latas, tetrapak, plásticos 2 y 4, bolsas limpias; no_valorizable = unicel, servilletas, envolturas metalizadas, comida con grasa, sanitarios;
+especial = pilas, electrónicos, focos, llantas, medicinas, aceite usado, pintura, escombro, muebles.
+Si la foto muestra basura tirada en la calle, usa como objeto el tipo de residuo (ej. "escombro", "bolsas de basura", "llantas").`,
+  leerFecha: `Esta es la foto de un acuse de recibido de un oficio en México. Busca la fecha del sello de recibido.
+Responde SOLO JSON: {"fecha": "YYYY-MM-DD"} o {"fecha": null} si no se lee con claridad.`,
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
+  const json = (b: unknown, s = 200) =>
+    new Response(JSON.stringify(b), { status: s, headers: { ...cors, 'Content-Type': 'application/json' } })
+  try {
+    const { accion, imagen_base64 } = await req.json()
+    const prompt = PROMPTS[accion]
+    if (!prompt || typeof imagen_base64 !== 'string' || imagen_base64.length > 6_000_000) {
+      return json({ error: 'solicitud inválida' }, 400)
+    }
+    const clave = Deno.env.get('GEMINI_API_KEY')
+    if (!clave) return json({ error: 'falta GEMINI_API_KEY' }, 500)
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELO}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': clave },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: imagen_base64 } }] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
+      }),
+    })
+    if (!r.ok) return json({ error: 'ia_no_disponible', estado: r.status }, 502)
+    const datos = await r.json()
+    const texto = datos?.candidates?.[0]?.content?.parts?.[0]?.text ?? '{}'
+    const salida = JSON.parse(texto)
+    if (accion === 'clasificar') {
+      if (!CATEGORIAS.includes(salida.categoria)) salida.categoria = 'no_valorizable'
+      return json({ objeto: String(salida.objeto ?? ''), categoria: salida.categoria })
+    }
+    const f = typeof salida.fecha === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(salida.fecha) ? salida.fecha : null
+    return json({ fecha: f })
+  } catch (_e) {
+    return json({ error: 'error_interno' }, 500)
+  }
+})
