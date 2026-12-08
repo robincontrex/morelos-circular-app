@@ -1,21 +1,19 @@
 import { NavLink } from 'react-router-dom'
+import { IcoAprende, IcoInicio, IcoParticipa, IcoRecicla, IcoVigila } from './Iconos'
 
 const PESTANAS = [
-  { a: '/inicio', ico: '🏠', txt: 'Inicio' },
-  { a: '/aprende', ico: '♻️', txt: 'Aprende' },
-  { a: '/recicla', ico: '🔄', txt: 'Recicla' },
-  { a: '/participa', ico: '📣', txt: 'Participa' },
-  { a: '/vigila', ico: '👁', txt: 'Vigila' },
+  { a: '/inicio', Ico: IcoInicio, txt: 'Inicio' },
+  { a: '/aprende', Ico: IcoAprende, txt: 'Aprende' },
+  { a: '/recicla', Ico: IcoRecicla, txt: 'Recicla' },
+  { a: '/participa', Ico: IcoParticipa, txt: 'Participa' },
+  { a: '/vigila', Ico: IcoVigila, txt: 'Vigila' },
 ]
 
 export default function NavInferior() {
   return (
-    <nav className="nav-inferior vidrio" aria-label="Secciones">
-      {PESTANAS.map((p) => (
-        <NavLink key={p.a} to={p.a}>
-          <span className="ico" aria-hidden>{p.ico}</span>
-          {p.txt}
-        </NavLink>
+    <nav className="nav-inferior" aria-label="Secciones">
+      {PESTANAS.map(({ a, Ico, txt }) => (
+        <NavLink key={a} to={a}><Ico />{txt}</NavLink>
       ))}
     </nav>
   )

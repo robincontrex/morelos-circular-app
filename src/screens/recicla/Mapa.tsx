@@ -85,7 +85,7 @@ export default function Mapa() {
       <div className="vidrio tarjeta" style={{ marginTop: 12 }}>
         {ordenados.map((p) => (
           <div className="lista-item" key={p.id}>
-            <div className="punto-color" style={{ background: p.tipo === 'evento' ? 'var(--bugambilia)' : 'var(--acento)', display: 'grid', placeItems: 'center', color: '#0b140e' }}>
+            <div className="punto-color" style={{ background: p.tipo === 'evento' ? 'var(--bugambilia)' : 'var(--lima)', display: 'grid', placeItems: 'center', color: p.tipo === 'evento' ? '#fff' : 'var(--negro)' }}>
               {p.tipo === 'evento' ? '★' : '♻'}
             </div>
             <div style={{ flex: 1 }}>

@@ -44,7 +44,7 @@ export default function Firma({ onCambio }: { onCambio: (png: string | null) => 
   return (
     <div>
       <canvas ref={lienzo} onPointerDown={bajar} onPointerMove={mover} onPointerUp={subir} onPointerLeave={subir}
-        style={{ width: '100%', height: 150, background: '#fff', borderRadius: 16, touchAction: 'none', display: 'block' }} />
+        style={{ width: '100%', height: 150, background: 'var(--bg)', borderRadius: 20, touchAction: 'none', display: 'block' }} />
       <div className="fila" style={{ justifyContent: 'space-between', marginTop: 6 }}>
         <span className="chico suave">{vacia ? 'Firma con tu dedo en el recuadro' : 'Firma lista'}</span>
         <button className="chip" onClick={borrar}>Borrar</button>
