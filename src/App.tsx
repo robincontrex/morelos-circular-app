@@ -5,6 +5,7 @@ import Perfil from './screens/perfil/Perfil'
 import Inicio from './screens/inicio/Inicio'
 import DondeVa from './screens/aprende/DondeVa'
 import Recicla from './screens/recicla/Recicla'
+import Participa from './screens/participa/Participa'
 
 function Proximamente({ titulo }: { titulo: string }) {
   return (
@@ -24,7 +25,7 @@ export default function App() {
         <Route path="/inicio" element={<Inicio />} />
         <Route path="/aprende" element={<DondeVa />} />
         <Route path="/recicla" element={<Recicla />} />
-        <Route path="/participa" element={<Proximamente titulo="Participa" />} />
+        <Route path="/participa" element={<Participa />} />
         <Route path="/vigila" element={<Proximamente titulo="Vigila" />} />
         <Route path="/perfil" element={<Perfil />} />
         <Route path="/panel" element={<Proximamente titulo="Panel" />} />
