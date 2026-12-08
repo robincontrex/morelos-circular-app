@@ -2,6 +2,8 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import NavInferior from './components/NavInferior'
 import { ProveedorSesion } from './lib/auth'
 import Perfil from './screens/perfil/Perfil'
+import Inicio from './screens/inicio/Inicio'
+import DondeVa from './screens/aprende/DondeVa'
 
 function Proximamente({ titulo }: { titulo: string }) {
   return (
@@ -18,8 +20,8 @@ export default function App() {
     <HashRouter>
       <Routes>
         <Route path="/" element={<Navigate to="/inicio" replace />} />
-        <Route path="/inicio" element={<Proximamente titulo="Inicio" />} />
-        <Route path="/aprende" element={<Proximamente titulo="Aprende" />} />
+        <Route path="/inicio" element={<Inicio />} />
+        <Route path="/aprende" element={<DondeVa />} />
         <Route path="/recicla" element={<Proximamente titulo="Recicla" />} />
         <Route path="/participa" element={<Proximamente titulo="Participa" />} />
         <Route path="/vigila" element={<Proximamente titulo="Vigila" />} />

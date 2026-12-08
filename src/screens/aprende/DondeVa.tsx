@@ -1,0 +1,136 @@
+import { useEffect, useMemo, useState } from 'react'
+import Camara from '../../components/Camara'
+import { Encabezado, PorConfirmar } from '../../components/Comunes'
+import Mascota from '../../components/Mascota'
+import { DESTINO, type Residuo } from '../../data/residuos'
+import { useSesion } from '../../lib/auth'
+import { iaClasificar } from '../../lib/supabase'
+import { bote, buscarResiduo, clasificarConRespaldo, type Categoria } from '../../logic/clasificar'
+import { enCampusUAEM, obtenerUbicacion } from '../../logic/geo'
+import { CONSEJOS } from '../../logic/mascota'
+
+type Resultado = { titulo: string; categoria: Categoria; consejo?: string; fuente: 'catalogo' | 'ia' }
+
+export default function DondeVa() {
+  const { perfil } = useSesion()
+  const [texto, setTexto] = useState('')
+  const [camara, setCamara] = useState(false)
+  const [foto, setFoto] = useState<string | null>(null)
+  const [pensando, setPensando] = useState(false)
+  const [resultado, setResultado] = useState<Resultado | null>(null)
+  const [noReconocido, setNoReconocido] = useState<string | null>(null)
+  const [enCampus, setEnCampus] = useState(false)
+  const [modoUAEM, setModoUAEM] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    obtenerUbicacion(6000).then((u) => u.ok && setEnCampus(enCampusUAEM(u.coord)))
+  }, [])
+
+  const uaem = modoUAEM ?? (!!perfil?.es_uaem || enCampus)
+  const sugerencias = useMemo(() => buscarResiduo(texto).slice(0, 6), [texto])
+
+  const elegir = (r: Residuo) => {
+    setResultado({ titulo: r.nombre, categoria: r.categoria, consejo: r.consejo, fuente: 'catalogo' })
+    setNoReconocido(null)
+    setTexto('')
+  }
+
+  const conFoto = async (b: Blob) => {
+    setCamara(false)
+    setFoto(URL.createObjectURL(b))
+    setPensando(true)
+    setResultado(null)
+    setNoReconocido(null)
+    const r = await clasificarConRespaldo(b, { uaem }, iaClasificar)
+    setPensando(false)
+    if (r.fuente === 'catalogo' && r.residuo) setResultado({ titulo: r.residuo.nombre, categoria: r.residuo.categoria, consejo: r.residuo.consejo, fuente: 'catalogo' })
+    else if (r.fuente === 'ia' && r.categoria) setResultado({ titulo: r.objeto ?? 'Objeto', categoria: r.categoria, fuente: 'ia' })
+    else setNoReconocido(r.objeto ?? '')
+  }
+
+  const b = resultado ? bote(resultado.categoria, { uaem }) : null
+
+  return (
+    <main className="pantalla">
+      <Encabezado etiqueta="Aprende" titulo="¿Dónde va" resaltado="esto?" />
+
+      <div className="pestanas vidrio">
+        <button className={uaem ? 'activo' : ''} onClick={() => setModoUAEM(true)}>🎓 En la UAEM</button>
+        <button className={!uaem ? 'activo' : ''} onClick={() => setModoUAEM(false)}>🏠 En casa / calle</button>
+      </div>
+
+      <div className="vidrio tarjeta">
+        <input className="campo" placeholder="Escribe qué quieres tirar: vaso de café, pila…" value={texto} onChange={(e) => setTexto(e.target.value)} />
+        {sugerencias.length > 0 && (
+          <div style={{ marginTop: 8 }}>
+            {sugerencias.map((r) => (
+              <button key={r.nombre} className="lista-item" style={{ width: '100%', background: 'none', border: 0, textAlign: 'left', cursor: 'pointer' }} onClick={() => elegir(r)}>
+                <span className="punto-color" style={{ width: 22, height: 22, background: bote(r.categoria, { uaem }).hex }} />
+                <span>{r.nombre}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {texto.trim().length > 2 && sugerencias.length === 0 && <p className="suave chico">No lo encontré. Prueba con otra palabra o tómale foto.</p>}
+        <div style={{ height: 10 }} />
+        {!camara && <button className="boton" onClick={() => setCamara(true)}>📸 Tomarle foto</button>}
+      </div>
+
+      {camara && <Camara onFoto={conFoto} onCerrar={() => setCamara(false)} texto="Identificar" />}
+
+      {pensando && (
+        <div className="vidrio tarjeta" style={{ textAlign: 'center' }}>
+          <Mascota tam={90} pose="normal" />
+          <p className="suave">Bugui está revisando tu foto…</p>
+        </div>
+      )}
+
+      {noReconocido !== null && (
+        <div className="vidrio tarjeta">
+          {foto && <img src={foto} alt="Tu foto" className="foto" style={{ maxHeight: 200, marginBottom: 10 }} />}
+          <p className="aviso">No lo reconocí{noReconocido ? ` (parece "${noReconocido}")` : ''}. Búscalo escribiendo arriba, o revisa tu conexión.</p>
+        </div>
+      )}
+
+      {resultado && b && (
+        <div className="vidrio tarjeta">
+          {foto && <img src={foto} alt="Tu foto" className="foto" style={{ maxHeight: 220, marginBottom: 12 }} />}
+          <div className="fila">
+            <span className="punto-color" style={{ background: b.hex, width: 64, height: 64, boxShadow: `0 0 24px ${b.hex}88` }} />
+            <div>
+              <div className="suave chico">{resultado.titulo}</div>
+              <div style={{ fontSize: 20, fontWeight: 800 }}>{b.nombre}</div>
+              {b.porConfirmar && <PorConfirmar texto="Confirma la separación de tu municipio" />}
+            </div>
+          </div>
+          {resultado.consejo && <p style={{ marginBottom: 0 }}>💡 {resultado.consejo}</p>}
+          <div className="separador" />
+          <div className="etiqueta">¿A dónde va después?</div>
+          <p className="suave" style={{ marginBottom: 0 }}>{DESTINO[resultado.categoria]}</p>
+          {resultado.fuente === 'ia' && <p className="suave chico">Lo identificó la inteligencia artificial; si no es correcto, búscalo escribiendo.</p>}
+        </div>
+      )}
+
+      {!resultado && !pensando && noReconocido === null && (
+        <div className="vidrio tarjeta fila">
+          <Mascota tam={80} animar={false} />
+          <p className="chico" style={{ margin: 0 }}>{CONSEJOS[new Date().getDay() % CONSEJOS.length]}</p>
+        </div>
+      )}
+
+      <div className="vidrio tarjeta">
+        <div className="etiqueta">Código de 5 colores de la UAEM</div>
+        {(['organico', 'papel', 'valorizable', 'pet', 'no_valorizable'] as Categoria[]).map((c) => {
+          const x = bote(c, { uaem: true })
+          return (
+            <div className="lista-item" key={c}>
+              <span className="punto-color" style={{ background: x.hex, width: 26, height: 26 }} />
+              <span className="chico">{x.nombre}</span>
+            </div>
+          )
+        })}
+        <p className="suave chico">Fuente: Coordinación de Desarrollo Sustentable de la UAEM (circular de 2022), entrevista del 2 de diciembre de 2026.</p>
+      </div>
+    </main>
+  )
+}

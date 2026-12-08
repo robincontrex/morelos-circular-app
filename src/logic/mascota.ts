@@ -1,0 +1,46 @@
+export type Etapa = 0 | 1 | 2 | 3 | 4
+export type Animo = 'feliz' | 'normal' | 'triste'
+
+export const NOMBRE_MASCOTA = 'Bugui'
+const UMBRALES = [0, 1, 5, 15, 40] // kg
+export const NOMBRE_ETAPA = ['Botellita', 'Con brote', 'Maceta', 'Botón de bugambilia', 'Bugambilia en flor']
+
+export function etapaMascota(kilos: number): Etapa {
+  let e = 0
+  for (let i = 0; i < UMBRALES.length; i++) if (kilos >= UMBRALES[i]) e = i
+  return e as Etapa
+}
+
+export function siguienteUmbral(kilos: number): number | null {
+  return UMBRALES.find((u) => u > kilos) ?? null
+}
+
+export function animoMascota(diasSinActividad: number | null): Animo {
+  if (diasSinActividad == null) return 'normal'
+  if (diasSinActividad <= 3) return 'feliz'
+  if (diasSinActividad <= 10) return 'normal'
+  return 'triste'
+}
+
+export function diasDesde(iso: string | null | undefined, hoy: Date): number | null {
+  if (!iso) return null
+  const t = new Date(iso).getTime()
+  if (Number.isNaN(t)) return null
+  return Math.max(0, Math.floor((hoy.getTime() - t) / 86400000))
+}
+
+export function fraseMascota(animo: Animo, nombre?: string | null): string {
+  const quien = nombre ? `, ${nombre}` : ''
+  if (animo === 'feliz') return `¡Qué bien vamos${quien}! Cada botella que separas es una flor más para Morelos.`
+  if (animo === 'triste') return `Te extrañé${quien}… ¿me ayudas hoy a cuidar una barranca?`
+  return `Hola${quien}, soy ${NOMBRE_MASCOTA}, guardián de las barrancas. ¿Separamos algo hoy?`
+}
+
+export const CONSEJOS = [
+  'Enjuaga y aplasta tus botellas: ocupan menos y se reciclan mejor.',
+  'El unicel casi no se recicla. Lleva tu termo y evítalo.',
+  'En la UAEM el bote verde es solo para frutas y verduras.',
+  'Las pilas nunca van a la basura: busca un punto de Ponte Pilas.',
+  'Si la basura se queda junto a la barranca y llueve, termina en el agua. ¡Repórtalo!',
+  'Morelos genera más de 2 mil toneladas de basura al día. Separar sí cambia las cosas.',
+]

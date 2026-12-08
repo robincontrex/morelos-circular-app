@@ -112,3 +112,25 @@ a { color: var(--acento); }
 .lista-item:last-child { border-bottom: 0; }
 .punto-color { width: 46px; height: 46px; border-radius: 50%; flex: none; border: 2px solid rgba(255, 255, 255, 0.4); }
 .foto { width: 100%; border-radius: 18px; display: block; object-fit: cover; }
+
+@keyframes flotar { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes saludar { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(-14deg) } }
+.mascota-flota { animation: flotar 3.2s ease-in-out infinite; }
+.mascota-saluda { transform-box: fill-box; transform-origin: 30% 90%; animation: saludar 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .mascota-flota, .mascota-saluda { animation: none; } }
+
+.tarjeta-mascota {
+  position: relative; overflow: hidden; padding: 18px 18px 16px; margin-bottom: 14px;
+  background:
+    radial-gradient(80% 70% at 50% 60%, rgba(196, 255, 143, 0.22), transparent 70%),
+    linear-gradient(160deg, rgba(46, 158, 68, 0.35), rgba(19, 36, 26, 0.6));
+}
+.globo {
+  position: relative; display: inline-block; max-width: 85%; padding: 10px 14px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92); color: #0b140e; font-weight: 600; font-size: 14px; margin: 6px 0 4px;
+}
+.globo::after { content: ''; position: absolute; left: 28px; bottom: -8px; border: 8px solid transparent; border-top-color: rgba(255, 255, 255, 0.92); border-bottom: 0; }
+.dato { padding: 12px 14px; border-radius: 18px; background: rgba(255, 255, 255, 0.92); color: #0b140e; }
+.dato .k { font-size: 12px; color: #4a5a4f; font-weight: 600; }
+.dato .v { font-size: 22px; font-weight: 800; }
+.chispa { position: absolute; color: #fff; opacity: 0.8; font-size: 18px; }
