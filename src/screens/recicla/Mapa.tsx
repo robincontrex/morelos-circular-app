@@ -55,6 +55,7 @@ export default function Mapa() {
       el.textContent = p.tipo === 'evento' ? '★' : '♻'
       const html = `<b>${escapar(p.nombre)}</b><br/><small>${escapar(p.recibe.join(', '))}</small>` +
         (p.horario ? `<br/><small>🕒 ${escapar(p.horario)}</small>` : '') +
+        (p.direccion ? `<br/><small>📍 ${escapar(p.direccion)}</small>` : '') +
         (p.por_confirmar ? '<br/><span class="por-confirmar">Por confirmar</span>' : '') +
         `<br/><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">Cómo llegar</a>`
       return new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat])
@@ -83,6 +84,14 @@ export default function Mapa() {
       <button className="boton secundario" style={{ marginTop: 10 }} onClick={ubicarme}>📍 Ver los más cercanos a mí</button>
       {aviso && <p className="aviso">{aviso}</p>}
       <div className="vidrio tarjeta" style={{ marginTop: 12 }}>
+        <b>¿Cómo gano puntos?</b>
+        <p className="suave chico" style={{ margin: '4px 0 0' }}>
+          Lleva tu material a un acopio de la campaña Morelos Circular y enseña tu código QR (está en Mi impacto).
+          El equipo pesa lo que entregas y te suma 10 puntos por cada kilo. En los otros centros del mapa también puedes
+          reciclar, pero ahí no hay quien escanee tu código.
+        </p>
+      </div>
+      <div className="vidrio tarjeta" style={{ marginTop: 12 }}>
         {ordenados.map((p) => (
           <div className="lista-item" key={p.id}>
             <div className="punto-color" style={{ background: p.tipo === 'evento' ? 'var(--bugambilia)' : 'var(--lima)', display: 'grid', placeItems: 'center', color: p.tipo === 'evento' ? '#fff' : 'var(--negro)' }}>
@@ -92,6 +101,8 @@ export default function Mapa() {
               <b>{p.nombre}</b> {p.por_confirmar && <PorConfirmar />}
               <div className="suave chico">{p.recibe.join(' · ')}</div>
               {p.horario && <div className="suave chico">🕒 {p.horario}</div>}
+              {p.direccion && <div className="suave chico">📍 {p.direccion}</div>}
+              {p.programa && <div className="suave chico">{p.programa}</div>}
               {yo && <div className="chico">a {(distanciaM(yo, p) / 1000).toFixed(1)} km</div>}
             </div>
             <a className="chip" target="_blank" rel="noopener" href={`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`}>Ir</a>
