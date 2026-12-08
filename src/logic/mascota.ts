@@ -15,10 +15,18 @@ export function siguienteUmbral(kilos: number): number | null {
   return UMBRALES.find((u) => u > kilos) ?? null
 }
 
-export function animoMascota(diasSinActividad: number | null): Animo {
-  if (diasSinActividad == null) return 'normal'
-  if (diasSinActividad <= 3) return 'feliz'
-  if (diasSinActividad <= 10) return 'normal'
+/** Hambre de 0 (llenito) a 100: sube 25 por cada día desde la última comida o actividad. Sin datos = 50. */
+export function hambreDesde(iso: string | null | undefined, hoy: Date): number {
+  if (!iso) return 50
+  const t = new Date(iso).getTime()
+  if (Number.isNaN(t)) return 50
+  const horas = (hoy.getTime() - t) / 3600000
+  return Math.min(100, Math.max(0, Math.round((horas * 25) / 24)))
+}
+
+export function animoDeHambre(h: number): Animo {
+  if (h < 40) return 'feliz'
+  if (h < 70) return 'normal'
   return 'triste'
 }
 
@@ -32,7 +40,7 @@ export function diasDesde(iso: string | null | undefined, hoy: Date): number | n
 export function fraseMascota(animo: Animo, nombre?: string | null): string {
   const quien = nombre ? `, ${nombre}` : ''
   if (animo === 'feliz') return `¡Qué bien vamos${quien}! Cada botella que separas es una flor más para Morelos.`
-  if (animo === 'triste') return `Te extrañé${quien}… ¿me ayudas hoy a cuidar una barranca?`
+  if (animo === 'triste') return `Tengo hambre${quien}… ¿me das algo de comer? Separa un residuo conmigo.`
   return `Hola${quien}, soy ${NOMBRE_MASCOTA}, guardián de las barrancas. ¿Separamos algo hoy?`
 }
 

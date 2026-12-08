@@ -5,7 +5,7 @@ import { IcoCamara, IcoDerecha, IcoFlecha } from '../../components/Iconos'
 import { useSesion } from '../../lib/auth'
 import { useTotales } from '../../lib/datos'
 import { configurado, supabase } from '../../lib/supabase'
-import { animoMascota, CONSEJOS, diasDesde, etapaMascota, fraseMascota, NOMBRE_ETAPA, NOMBRE_MASCOTA, siguienteUmbral } from '../../logic/mascota'
+import { animoDeHambre, hambreDesde, CONSEJOS, etapaMascota, fraseMascota, NOMBRE_ETAPA, NOMBRE_MASCOTA, siguienteUmbral } from '../../logic/mascota'
 import { diasSinRespuesta } from '../../logic/peticion'
 
 type Jornada = { id: string; titulo: string; fecha: string; lugar: string | null }
@@ -27,7 +27,7 @@ export default function Inicio() {
   const [esperando, setEsperando] = useState<Espera[]>([])
   const [activos, setActivos] = useState<Set<number>>(new Set())
   const hoy = new Date()
-  const animo = usuario ? animoMascota(diasDesde(totales.ultima_actividad, hoy)) : 'feliz'
+  const animo = usuario ? animoDeHambre(hambreDesde(totales.ultima_actividad, hoy)) : 'feliz'
   const etapa = etapaMascota(totales.kilos)
   const sig = siguienteUmbral(totales.kilos)
   const avance = sig ? Math.min(100, (totales.kilos / sig) * 100) : 100

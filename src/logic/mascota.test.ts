@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { animoMascota, diasDesde, etapaMascota, fraseMascota } from './mascota'
+import { animoDeHambre, diasDesde, etapaMascota, fraseMascota, hambreDesde } from './mascota'
 
 test('etapas por kilos', () => {
   expect(etapaMascota(0)).toBe(0)
@@ -11,12 +11,28 @@ test('etapas por kilos', () => {
   expect(etapaMascota(-3)).toBe(0)
 })
 
-test('ánimo por días sin actividad', () => {
-  expect(animoMascota(0)).toBe('feliz')
-  expect(animoMascota(3)).toBe('feliz')
-  expect(animoMascota(10)).toBe('normal')
-  expect(animoMascota(11)).toBe('triste')
-  expect(animoMascota(null)).toBe('normal')
+test('hambre sube 25 por día', () => {
+  const hoy = new Date('2026-12-08T12:00:00Z')
+  expect(hambreDesde('2026-12-08T12:00:00Z', hoy)).toBe(0)
+  expect(hambreDesde('2026-12-07T12:00:00Z', hoy)).toBe(25)
+  expect(hambreDesde('2026-12-06T00:00:00Z', hoy)).toBe(63)
+  expect(hambreDesde('2026-11-01T00:00:00Z', hoy)).toBe(100)
+  expect(hambreDesde(null, hoy)).toBe(50)
+  expect(hambreDesde('no es fecha', hoy)).toBe(50)
+  expect(hambreDesde('2026-12-09T00:00:00Z', hoy)).toBe(0)
+})
+
+test('ánimo sale del hambre', () => {
+  expect(animoDeHambre(0)).toBe('feliz')
+  expect(animoDeHambre(39)).toBe('feliz')
+  expect(animoDeHambre(40)).toBe('normal')
+  expect(animoDeHambre(69)).toBe('normal')
+  expect(animoDeHambre(70)).toBe('triste')
+})
+
+test('frase triste habla de hambre', () => {
+  expect(fraseMascota('triste', 'Ana')).toMatch(/hambre/i)
+  expect(fraseMascota('triste', 'Ana')).toMatch(/Ana/)
 })
 
 test('días desde una fecha', () => {
