@@ -5,3 +5,4 @@ dist
 .superpowers/
 apk/*.apk
 .claude/
+public/_prueba.html

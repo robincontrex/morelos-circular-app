@@ -14,8 +14,7 @@ export function Encabezado({ etiqueta, titulo, resaltado }: { etiqueta?: string;
   return (
     <header className="encabezado">
       <div>
-        {etiqueta && <div className="etiqueta">{etiqueta}</div>}
-        <h1 className="titulo">
+        <h1 className="titulo" aria-label={etiqueta ? `${etiqueta}: ${titulo} ${resaltado ?? ''}` : undefined}>
           {titulo} {resaltado && <b>{resaltado}</b>}
         </h1>
       </div>

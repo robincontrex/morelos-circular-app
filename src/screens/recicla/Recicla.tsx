@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Encabezado } from '../../components/Comunes'
 import Mapa from './Mapa'
 import MiImpacto from './MiImpacto'
@@ -10,7 +11,7 @@ type Pestana = 'mapa' | 'impacto' | 'premios' | 'programas'
 const PESTANAS: [Pestana, string][] = [['mapa', 'Mapa'], ['impacto', 'Mi impacto'], ['premios', 'Premios'], ['programas', 'Programas']]
 
 export default function Recicla() {
-  const [p, setP] = useState<Pestana>('mapa')
+  const [p, setP] = useState<Pestana>(((useLocation().state as { p?: Pestana } | null)?.p) ?? 'mapa')
   const [wrapped, setWrapped] = useState(false)
   return (
     <main className="pantalla">

@@ -13,7 +13,7 @@ export default function NavInferior() {
   return (
     <nav className="nav-inferior" aria-label="Secciones">
       {PESTANAS.map(({ a, Ico, txt }) => (
-        <NavLink key={a} to={a}><Ico />{txt}</NavLink>
+        <NavLink key={a} to={a}><span className="nav-ico" aria-hidden="true"><Ico /></span>{txt}</NavLink>
       ))}
     </nav>
   )

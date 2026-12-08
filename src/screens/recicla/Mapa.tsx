@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ESTILO_MAPA, maplibregl } from '../../lib/mapa'
 import { PorConfirmar } from '../../components/Comunes'
+import { IcoCalendario, IcoRecicla } from '../../components/Iconos'
 import { PUNTOS_BASE, puntoVigente, type PuntoAcopio } from '../../data/puntosBase'
 import { CAMPUS_CHAMILPA, MENSAJE_UBICACION, distanciaM, obtenerUbicacion } from '../../logic/geo'
 import { configurado, supabase } from '../../lib/supabase'
@@ -10,6 +11,10 @@ const ESTILO = ESTILO_MAPA
 function escapar(t: string) {
   return t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 }
+
+const SVG = (d: string) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`
+const ICONO_PUNTO = SVG('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')
+const ICONO_EVENTO = SVG('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')
 
 export default function Mapa() {
   const caja = useRef<HTMLDivElement>(null)
@@ -52,10 +57,10 @@ export default function Mapa() {
     const marcadores = visibles.map((p) => {
       const el = document.createElement('div')
       el.className = 'marcador' + (p.tipo === 'evento' ? ' evento' : '')
-      el.textContent = p.tipo === 'evento' ? '★' : '♻'
+      el.innerHTML = p.tipo === 'evento' ? ICONO_EVENTO : ICONO_PUNTO
       const html = `<b>${escapar(p.nombre)}</b><br/><small>${escapar(p.recibe.join(', '))}</small>` +
-        (p.horario ? `<br/><small>🕒 ${escapar(p.horario)}</small>` : '') +
-        (p.direccion ? `<br/><small>📍 ${escapar(p.direccion)}</small>` : '') +
+        (p.horario ? `<br/><small>${escapar(p.horario)}</small>` : '') +
+        (p.direccion ? `<br/><small>${escapar(p.direccion)}</small>` : '') +
         (p.por_confirmar ? '<br/><span class="por-confirmar">Por confirmar</span>' : '') +
         `<br/><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">Cómo llegar</a>`
       return new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat])
@@ -81,7 +86,7 @@ export default function Mapa() {
   return (
     <div>
       <div className="mapa-caja vidrio" ref={caja} />
-      <button className="boton secundario" style={{ marginTop: 10 }} onClick={ubicarme}>📍 Ver los más cercanos a mí</button>
+      <button className="boton secundario" style={{ marginTop: 10 }} onClick={ubicarme}>Ver los más cercanos a mí</button>
       {aviso && <p className="aviso">{aviso}</p>}
       <div className="vidrio tarjeta" style={{ marginTop: 12 }}>
         <b>¿Cómo gano puntos?</b>
@@ -94,15 +99,15 @@ export default function Mapa() {
       <div className="vidrio tarjeta" style={{ marginTop: 12 }}>
         {ordenados.map((p) => (
           <div className="lista-item" key={p.id}>
-            <div className="punto-color" style={{ background: p.tipo === 'evento' ? 'var(--bugambilia)' : 'var(--lima)', display: 'grid', placeItems: 'center', color: p.tipo === 'evento' ? '#fff' : 'var(--negro)' }}>
-              {p.tipo === 'evento' ? '★' : '♻'}
+            <div className={'punto-ico' + (p.tipo === 'evento' ? ' evento' : '')} aria-hidden="true">
+              {p.tipo === 'evento' ? <IcoCalendario /> : <IcoRecicla />}
             </div>
             <div style={{ flex: 1 }}>
               <b>{p.nombre}</b> {p.por_confirmar && <PorConfirmar />}
               <div className="suave chico">{p.recibe.join(' · ')}</div>
-              {p.horario && <div className="suave chico">🕒 {p.horario}</div>}
-              {p.direccion && <div className="suave chico">📍 {p.direccion}</div>}
-              {p.programa && <div className="suave chico">{p.programa}</div>}
+              {p.horario && <div className="suave chico">{p.horario}</div>}
+              {p.direccion && <div className="chico">{p.direccion}</div>}
+              {p.programa && <div className="tenue chico">{p.programa}</div>}
               {yo && <div className="chico">a {(distanciaM(yo, p) / 1000).toFixed(1)} km</div>}
             </div>
             <a className="chip" target="_blank" rel="noopener" href={`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`}>Ir</a>

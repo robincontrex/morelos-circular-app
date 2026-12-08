@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Encabezado } from '../../components/Comunes'
 import HazQuePase from './HazQuePase'
 import QuienHaceQue from './QuienHaceQue'
@@ -8,7 +9,7 @@ type Pestana = 'reportar' | 'haz' | 'quien'
 const PESTANAS: [Pestana, string][] = [['haz', 'Haz que pase'], ['reportar', 'Reportar'], ['quien', '¿Quién hace qué?']]
 
 export default function Participa() {
-  const [p, setP] = useState<Pestana>('haz')
+  const [p, setP] = useState<Pestana>(((useLocation().state as { p?: Pestana } | null)?.p) ?? 'haz')
   return (
     <main className="pantalla">
       <Encabezado etiqueta="Participa" titulo="Tu colonia," resaltado="tu voz" />
