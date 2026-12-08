@@ -219,7 +219,8 @@ alter table firmas enable row level security;
 drop policy if exists firmas_ver on firmas;
 create policy firmas_ver on firmas for select using (
   usuario = auth.uid() or es_staff()
-  or exists (select 1 from propuestas p where p.id = propuesta and p.autor = auth.uid())
+  -- El autor solo ve a quien eligió aparecer en el oficio; los demás cuentan como número.
+  or (mostrar_nombre and exists (select 1 from propuestas p where p.id = propuesta and p.autor = auth.uid()))
 );
 drop policy if exists firmas_crear on firmas;
 create policy firmas_crear on firmas for insert with check (
