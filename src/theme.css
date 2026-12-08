@@ -202,3 +202,12 @@ details summary::-webkit-details-marker { display: none; }
 .prenda.puesta { background: var(--negro); color: #fff; }
 .prenda.puesta .chico { color: var(--lima); }
 .prenda.bloqueada { opacity: .55; }
+
+/* ───── Dale de comer a Bugui ───── */
+.botes-juego { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0 8px; }
+.bote-juego { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 16px; border: 0; background: var(--bg); color: var(--negro); font: inherit; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; }
+.bote-juego:disabled { cursor: default; opacity: .75; }
+.bote-color { flex: none; width: 18px; height: 22px; border-radius: 5px 5px 7px 7px; background: var(--bote); border: 2px solid var(--negro); }
+.hambre { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; font-weight: 600; color: #2c3a10; }
+.hambre .barra { flex: 1; background: rgba(255,255,255,.55); }
+.hambre .barra i { background: var(--negro); }

@@ -21,3 +21,9 @@ export function residuoAlAzar(azar: () => number, anterior?: string): Residuo {
 export function acierta(r: Residuo, elegido: Bote, ctx: Contexto): boolean {
   return bote(r.categoria, ctx).color === elegido.color
 }
+
+export function resultadoJugada(r: Residuo, elegido: Bote, ctx: Contexto): { acierto: boolean; mensaje: string } {
+  const correcto = bote(r.categoria, ctx)
+  if (acierta(r, elegido, ctx)) return { acierto: true, mensaje: `¡Ñam! Va en ${correcto.nombre}.` }
+  return { acierto: false, mensaje: `Ese no. ${r.nombre} va en ${correcto.nombre}. ${r.consejo}` }
+}

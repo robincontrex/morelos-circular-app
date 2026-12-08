@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Mascota from '../../components/Mascota'
+import DaleDeComer from './DaleDeComer'
 import { IcoCamara, IcoDerecha, IcoFlecha } from '../../components/Iconos'
 import { useSesion } from '../../lib/auth'
 import { useTotales } from '../../lib/datos'
@@ -12,7 +13,6 @@ type Jornada = { id: string; titulo: string; fecha: string; lugar: string | null
 type Espera = { id: string; titulo: string; fecha_entrega: string; autoridad: string | null }
 
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
-const PORCENTAJE = { feliz: 92, normal: 64, triste: 28 }
 
 function inicioSemana(h: Date) {
   const d = new Date(h); d.setHours(0, 0, 0, 0)
@@ -22,12 +22,15 @@ function inicioSemana(h: Date) {
 
 export default function Inicio() {
   const { usuario, perfil } = useSesion()
-  const { totales, puntos } = useTotales()
+  const { totales, puntos, recargar } = useTotales()
+  const [jugando, setJugando] = useState(false)
+  const [comioAhora, setComioAhora] = useState(false)
   const [jornadas, setJornadas] = useState<Jornada[]>([])
   const [esperando, setEsperando] = useState<Espera[]>([])
   const [activos, setActivos] = useState<Set<number>>(new Set())
   const hoy = new Date()
-  const animo = usuario ? animoDeHambre(hambreDesde(totales.ultima_actividad, hoy)) : 'feliz'
+  const hambre = comioAhora ? 0 : usuario ? hambreDesde(totales.ultima_actividad, hoy) : 50
+  const animo = animoDeHambre(hambre)
   const etapa = etapaMascota(totales.kilos)
   const sig = siguienteUmbral(totales.kilos)
   const avance = sig ? Math.min(100, (totales.kilos / sig) * 100) : 100
@@ -80,13 +83,29 @@ export default function Inicio() {
           <div className="etiqueta" style={{ color: '#2c3a10' }}>{NOMBRE_ETAPA[etapa]}</div>
           <div style={{ fontSize: 22, fontWeight: 600 }}>{NOMBRE_MASCOTA}</div>
           <div className="globo">{fraseMascota(animo, nombre)}</div>
+          <div className="hambre">
+            <span>{hambre < 40 ? 'Llenito' : hambre < 70 ? 'Bien' : 'Con hambre'}</span>
+            <div className="barra"><i style={{ width: `${100 - hambre}%` }} /></div>
+          </div>
+          <button className="boton chico" style={{ marginTop: 10 }} onClick={() => setJugando((j) => !j)}>
+            {jugando ? 'Cerrar' : 'Darle de comer'}
+          </button>
         </div>
-        <Mascota etapa={etapa} animo={animo} pose="saludo" accesorios={perfil?.puesto ?? []} tam={130} />
+        <Mascota etapa={etapa} animo={animo} hambre={hambre} pose="saludo" accesorios={perfil?.puesto ?? []} tam={130} />
       </section>
+
+      {jugando && (
+        <DaleDeComer
+          contexto={{ uaem: perfil?.es_uaem ?? false }}
+          etapa={etapa}
+          puesto={perfil?.puesto ?? []}
+          onComio={() => { setComioAhora(true); recargar() }}
+        />
+      )}
 
       <div className="rejilla2" style={{ marginBottom: 12 }}>
         <div className="dato"><span className="v">{totales.kilos_mes.toFixed(1)}</span><span className="k">kg este mes</span></div>
-        <div className="dato"><span className="v">{PORCENTAJE[animo]}%</span><span className="k">ánimo de {NOMBRE_MASCOTA}</span></div>
+        <div className="dato"><span className="v">{100 - hambre}%</span><span className="k">pancita llena de {NOMBRE_MASCOTA}</span></div>
         <div className="dato"><span className="v">{puntos}</span><span className="k">puntos</span></div>
         <Link to="/vigila" className="dato" style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <span className="k">Tablero público</span>
