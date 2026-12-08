@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import * as maplibregl from 'maplibre-gl'
-import urlWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import { ESTILO_MAPA, maplibregl } from '../../lib/mapa'
 import { PorConfirmar } from '../../components/Comunes'
 import { PUNTOS_BASE, puntoVigente, type PuntoAcopio } from '../../data/puntosBase'
 import { CAMPUS_CHAMILPA, MENSAJE_UBICACION, distanciaM, obtenerUbicacion } from '../../logic/geo'
 import { configurado, supabase } from '../../lib/supabase'
 
-maplibregl.setWorkerUrl(urlWorker)
-
-const ESTILO = 'https://tiles.openfreemap.org/styles/liberty'
+const ESTILO = ESTILO_MAPA
 
 function escapar(t: string) {
   return t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)

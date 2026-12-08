@@ -23,3 +23,10 @@ export const CONSEJO_PASO: Record<Paso, string> = {
   escalar:
     'Sin respuesta después de un mes. Lleven el caso a otra instancia: la Procuraduría de Protección al Ambiente (PROPAEM), su ayudante municipal o una audiencia pública con el Ayuntamiento.',
 }
+
+/** Solicitudes entregadas, de la que más días lleva sin respuesta a la que menos. Sin fecha, al final. */
+export function ordenarEsperando<T extends { fecha_entrega: string | null }>(lista: T[], hoy: Date): (T & { dias: number | null })[] {
+  return lista
+    .map((p) => ({ ...p, dias: diasSinRespuesta(p.fecha_entrega, hoy) }))
+    .sort((a, b) => (b.dias ?? -1) - (a.dias ?? -1))
+}

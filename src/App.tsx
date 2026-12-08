@@ -8,6 +8,7 @@ import Recicla from './screens/recicla/Recicla'
 import Participa from './screens/participa/Participa'
 import NuevaPropuesta from './screens/participa/NuevaPropuesta'
 import Propuesta from './screens/participa/Propuesta'
+import Tablero from './screens/vigila/Tablero'
 
 function Proximamente({ titulo }: { titulo: string }) {
   return (
@@ -30,7 +31,7 @@ export default function App() {
         <Route path="/participa" element={<Participa />} />
         <Route path="/participa/nueva" element={<NuevaPropuesta />} />
         <Route path="/participa/propuesta/:id" element={<Propuesta />} />
-        <Route path="/vigila" element={<Proximamente titulo="Vigila" />} />
+        <Route path="/vigila" element={<Tablero />} />
         <Route path="/perfil" element={<Perfil />} />
         <Route path="/panel" element={<Proximamente titulo="Panel" />} />
         <Route path="*" element={<Navigate to="/inicio" replace />} />
