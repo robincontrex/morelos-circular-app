@@ -105,7 +105,7 @@ a { color: var(--acento); }
   background: rgba(255, 255, 255, 0.1); border: 1px solid var(--linea); color: var(--texto); font-weight: 700;
 }
 .pestanas { display: flex; gap: 6px; padding: 5px; border-radius: 999px; margin-bottom: 14px; }
-.pestanas button { flex: 1; border: 0; background: transparent; padding: 10px; border-radius: 999px; color: var(--suave); font-weight: 600; cursor: pointer; }
+.pestanas button { flex: 1; border: 0; background: transparent; padding: 10px 4px; font-size: 14px; white-space: nowrap; border-radius: 999px; color: var(--suave); font-weight: 600; cursor: pointer; }
 .pestanas button.activo { background: #0b140e; color: var(--texto); }
 
 .lista-item { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linea); }
@@ -134,3 +134,18 @@ a { color: var(--acento); }
 .dato .k { font-size: 12px; color: #4a5a4f; font-weight: 600; }
 .dato .v { font-size: 22px; font-weight: 800; }
 .chispa { position: absolute; color: #fff; opacity: 0.8; font-size: 18px; }
+
+/* Recicla */
+.mapa-caja { height: 340px; border-radius: var(--radio); overflow: hidden; padding: 0; }
+.marcador { width: 34px; height: 34px; border-radius: 50%; background: var(--acento); color: #0b140e; display: grid; place-items: center; font-weight: 800; box-shadow: 0 0 0 4px rgba(196,255,143,.3), 0 6px 14px rgba(0,0,0,.4); cursor: pointer; }
+.marcador.evento { background: var(--bugambilia); color: #fff; box-shadow: 0 0 0 4px rgba(214,31,105,.3), 0 6px 14px rgba(0,0,0,.4); }
+.marcador.yo { width: 18px; height: 18px; background: #4da3ff; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(77,163,255,.3); }
+.maplibregl-popup-content { background: rgba(20,30,22,.92); color: var(--texto); border-radius: 16px; backdrop-filter: blur(18px); }
+.maplibregl-popup-content a { color: var(--acento); }
+.maplibregl-popup-tip { border-top-color: rgba(20,30,22,.92) !important; border-bottom-color: rgba(20,30,22,.92) !important; }
+.wrapped { width: 360px; height: 640px; margin: 0 auto; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+  background: radial-gradient(circle at 30% 10%, #e6ffcf, #c4ff8f 45%, #d61f69 140%); color: #0b140e; }
+.wrapped h2 { margin: 4px 0; font-size: 26px; line-height: 1.1; }
+.wrapped-dato { font-size: 16px; }
+.wrapped-dato b { font-size: 30px; display: block; }
+.wrapped-insignias { font-size: 30px; }

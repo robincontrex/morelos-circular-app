@@ -4,6 +4,7 @@ import { ProveedorSesion } from './lib/auth'
 import Perfil from './screens/perfil/Perfil'
 import Inicio from './screens/inicio/Inicio'
 import DondeVa from './screens/aprende/DondeVa'
+import Recicla from './screens/recicla/Recicla'
 
 function Proximamente({ titulo }: { titulo: string }) {
   return (
@@ -22,7 +23,7 @@ export default function App() {
         <Route path="/" element={<Navigate to="/inicio" replace />} />
         <Route path="/inicio" element={<Inicio />} />
         <Route path="/aprende" element={<DondeVa />} />
-        <Route path="/recicla" element={<Proximamente titulo="Recicla" />} />
+        <Route path="/recicla" element={<Recicla />} />
         <Route path="/participa" element={<Proximamente titulo="Participa" />} />
         <Route path="/vigila" element={<Proximamente titulo="Vigila" />} />
         <Route path="/perfil" element={<Perfil />} />
