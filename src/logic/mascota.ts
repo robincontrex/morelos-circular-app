@@ -45,12 +45,18 @@ export function fraseMascota(animo: Animo, nombre?: string | null): string {
 }
 
 export const CONSEJOS = [
+  'Lleva tu termo y tu toper: un vaso desechable se usa 10 minutos y dura años en la basura.',
+  'Di "sin popote" y "sin bolsa, gracias". Lo mejor es la basura que nunca se genera.',
+  'Dale segunda vida a las cosas: un frasco de vidrio sirve para guardar semillas, botones o especias.',
+  'Antes de tirar ropa o juguetes, dónalos, regálalos o cámbialos con tus vecinos.',
+  'Repara antes de comprar: un zapatero o un técnico le alargan la vida a lo que ya tienes.',
+  'Compra a granel o en envases grandes: menos empaques, menos basura.',
+  'Con las cáscaras de fruta y verdura puedes hacer composta y abonar tus plantas.',
   'Enjuaga y aplasta tus botellas: ocupan menos y se reciclan mejor.',
-  'El unicel casi no se recicla. Lleva tu termo y evítalo.',
-  'En la UAEM el bote verde es solo para frutas y verduras.',
-  'Las pilas nunca van a la basura: busca un contenedor de Ponte las Pilas.',
+  'El unicel casi no se recicla. Evítalo y pide que te sirvan en tu propio recipiente.',
+  'Las pilas nunca van a la basura: llévalas a un contenedor de Ponte las Pilas.',
   'Si la basura se queda junto a la barranca y llueve, termina en el agua. ¡Repórtalo!',
-  'Morelos genera unas 2,171 toneladas de basura al día. Separar sí cambia las cosas.',
+  'En la UAEM el bote verde es solo para frutas y verduras.',
 ]
 
 /** Pone la prenda si no la trae, o se la quita si ya la trae. Sin duplicados, orden estable. */

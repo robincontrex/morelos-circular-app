@@ -45,21 +45,29 @@ Deno.serve(async (req) => {
     }
     const clave = Deno.env.get('GEMINI_API_KEY')
     if (!clave) return json({ error: 'falta GEMINI_API_KEY' }, 500)
-    const cuerpo = JSON.stringify({
+    // Respuesta corta y sin "pensar" de más: así contesta en 1 a 3 segundos
+    const armar = (rapido: boolean) => JSON.stringify({
       contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: imagen_base64 } }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
+      generationConfig: {
+        responseMimeType: 'application/json', temperature: 0.1,
+        ...(rapido ? { maxOutputTokens: 300, thinkingConfig: { thinkingLevel: 'minimal' } } : {}),
+      },
     })
     let datos: any = null
     let ultimoEstado = 0
     for (const modelo of MODELOS) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': clave },
-        body: cuerpo,
-      })
-      if (r.ok) { datos = await r.json(); break }
-      ultimoEstado = r.status
-      console.error(`Gemini ${modelo} respondió ${r.status}: ${(await r.text()).slice(0, 300)}`)
+      for (const rapido of [true, false]) {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': clave },
+          body: armar(rapido),
+        })
+        if (r.ok) { datos = await r.json(); break }
+        ultimoEstado = r.status
+        console.error(`Gemini ${modelo} (rapido=${rapido}) respondió ${r.status}: ${(await r.text()).slice(0, 300)}`)
+        if (r.status !== 400) break // solo reintenta sin el modo rápido si el modelo no lo acepta
+      }
+      if (datos) break
     }
     if (!datos) return json({ error: 'ia_no_disponible', estado: ultimoEstado }, 502)
     const texto = String(datos?.candidates?.[0]?.content?.parts?.[0]?.text ?? '{}').replace(/^```(json)?\s*|\s*```$/g, '')

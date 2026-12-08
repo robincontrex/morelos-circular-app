@@ -49,8 +49,8 @@ export const INSTITUCIONES: Institucion[] = [
     nombre: 'Comisión Nacional del Agua (CONAGUA)', nivel: 'Federal',
     que_hace: 'Se encarga de los cauces de ríos y barrancas que son zona federal.',
     cuando_acudir: 'Basura o descargas dentro del cauce de una barranca o río.',
-    contacto: 'No hay un teléfono oficial publicado de su oficina en Morelos. Denuncia primero ante PROPAEM (777 317 55 99), que puede turnarlo a CONAGUA.',
-    fuente: 'Investigación del equipo, diciembre de 2026', por_confirmar: true,
+    contacto: 'Línea gratuita 800 CONAGUA (800 266 2482) · conmutador 55 5174 4000. También puedes denunciar ante PROPAEM (777 317 55 99), que lo turna a CONAGUA.',
+    fuente: 'Comunicado oficial de CONAGUA en gob.mx (línea 800 CONAGUA)', por_confirmar: false,
   },
   {
     nombre: 'Coordinación de Desarrollo Sustentable UAEM', nivel: 'UAEM',

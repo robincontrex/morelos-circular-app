@@ -4,12 +4,23 @@ import Camara from '../../components/Camara'
 import { Encabezado, PorConfirmar } from '../../components/Comunes'
 import BotonLeer from '../../components/BotonLeer'
 import Mascota from '../../components/Mascota'
+import BuguiVivo from '../../components/BuguiVivo'
+import Bote from '../../components/Bote'
 import { DESTINO, type Residuo } from '../../data/residuos'
 import { useSesion } from '../../lib/auth'
 import { iaClasificar } from '../../lib/supabase'
 import { bote, buscarResiduo, clasificarConRespaldo, type Categoria } from '../../logic/clasificar'
 import { enCampusUAEM, obtenerUbicacion } from '../../logic/geo'
 import { CONSEJOS } from '../../logic/mascota'
+
+const EJEMPLOS: Record<string, string> = {
+  organico: 'Cáscaras, restos de fruta y verdura, hojas.',
+  papel: 'Hojas, cuadernos, cajas de cartón limpias y secas.',
+  valorizable: 'Vidrio, aluminio, latas y plásticos 2 y 4.',
+  pet: 'Botellas de plástico PET vacías y aplastadas.',
+  no_valorizable: 'Servilletas, envolturas, unicel y lo que no se recicla.',
+}
+const CINCO: Categoria[] = ['organico', 'papel', 'valorizable', 'pet', 'no_valorizable']
 
 type Resultado = { titulo: string; categoria: Categoria; consejo?: string; fuente: 'catalogo' | 'ia' }
 
@@ -23,6 +34,7 @@ export default function DondeVa() {
   const [noReconocido, setNoReconocido] = useState<string | null>(null)
   const [enCampus, setEnCampus] = useState(false)
   const [modoUAEM, setModoUAEM] = useState<boolean | null>(null)
+  const [boteVisto, setBoteVisto] = useState<Categoria>('pet')
 
   useEffect(() => {
     obtenerUbicacion(6000).then((u) => u.ok && setEnCampus(enCampusUAEM(u.coord)))
@@ -83,7 +95,7 @@ export default function DondeVa() {
 
       {pensando && (
         <div className="vidrio tarjeta" style={{ textAlign: 'center' }}>
-          <Mascota tam={90} pose="normal" />
+          <Mascota tam={90} pose="normal" accion="salta" />
           <p className="suave">Bugui está revisando tu foto…</p>
         </div>
       )}
@@ -99,7 +111,7 @@ export default function DondeVa() {
         <div className="vidrio tarjeta" role="status">
           {foto && <img src={foto} alt="Tu foto" className="foto" style={{ maxHeight: 220, marginBottom: 12 }} />}
           <div className="fila">
-            <span className="punto-color" aria-hidden="true" style={{ background: b.hex, width: 64, height: 64, boxShadow: `0 0 24px ${b.hex}88` }} />
+            <span className="bote-resultado" key={resultado.titulo}><Bote hex={b.hex} tam={64} /></span>
             <div>
               <div className="suave chico">{resultado.titulo}</div>
               <div style={{ fontSize: 20, fontWeight: 800 }}>{b.nombre}</div>
@@ -117,23 +129,29 @@ export default function DondeVa() {
 
       {!resultado && !pensando && noReconocido === null && (
         <div className="vidrio tarjeta fila">
-          <Mascota tam={80} animar={false} />
+          <BuguiVivo tam={80} />
           <p className="chico" style={{ margin: 0 }}>{CONSEJOS[new Date().getDay() % CONSEJOS.length]}</p>
         </div>
       )}
 
       <div className="vidrio tarjeta">
-        <div className="etiqueta">Código de 5 colores de la UAEM</div>
-        {(['organico', 'papel', 'valorizable', 'pet', 'no_valorizable'] as Categoria[]).map((c) => {
-          const x = bote(c, { uaem: true })
-          return (
-            <div className="lista-item" key={c}>
-              <span className="punto-color" style={{ background: x.hex, width: 26, height: 26 }} />
-              <span className="chico">{x.nombre}</span>
-            </div>
-          )
-        })}
-        <p className="suave chico">Fuente: Coordinación de Desarrollo Sustentable de la UAEM (circular de 2022), entrevista del 2 de diciembre de 2026.</p>
+        <h2 style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>Los 5 botes de la UAEM</h2>
+        <p className="suave chico" style={{ margin: '2px 0 0' }}>Toca un bote para ver qué va ahí.</p>
+        <div className="botes">
+          {CINCO.map((c) => {
+            const x = bote(c, { uaem: true })
+            const [color, que] = x.nombre.replace('Bote ', '').split(' · ')
+            return (
+              <button type="button" key={c} className={'bote-op' + (boteVisto === c ? ' activo' : '')} aria-pressed={boteVisto === c} onClick={() => setBoteVisto(c)}>
+                <Bote hex={x.hex} tam={50} />
+                <span style={{ textTransform: 'capitalize' }}>{color}</span>
+                <span className="suave" style={{ fontWeight: 500, fontSize: 10.5 }}>{que}</span>
+              </button>
+            )
+          })}
+        </div>
+        <div className="bote-detalle" role="status"><b>{bote(boteVisto, { uaem: true }).nombre}:</b> {EJEMPLOS[boteVisto]}</div>
+        <p className="suave chico" style={{ marginBottom: 0 }}>Fuente: Coordinación de Desarrollo Sustentable de la UAEM (circular de 2022).</p>
       </div>
     </main>
   )

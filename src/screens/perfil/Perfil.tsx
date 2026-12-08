@@ -1,4 +1,4 @@
-import { IcoDerecha } from '../../components/Iconos'
+import { IcoDerecha, IcoQR } from '../../components/Iconos'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AvisoConfig, Encabezado } from '../../components/Comunes'
@@ -141,6 +141,11 @@ export default function Perfil() {
         </>
       )}
       <MisAjustes />
+      <Link to="/descargar" className="fila-ahora rosa" style={{ marginTop: 14 }}>
+        <span className="ico" aria-hidden="true"><IcoQR /></span>
+        <div style={{ flex: 1 }}><b>Instala y comparte la app</b><div className="chico">Ponla en tu pantalla de inicio o pásala con un QR</div></div>
+        <IcoDerecha />
+      </Link>
       <div className="vidrio tarjeta" style={{ marginTop: 14 }}>
         <div className="etiqueta">Aviso de privacidad</div>
         <p className="suave chico">

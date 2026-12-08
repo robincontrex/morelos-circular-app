@@ -45,3 +45,19 @@ export function blobABase64(b: Blob): Promise<string> {
     r.readAsDataURL(b)
   })
 }
+
+/** Achica una foto (lado mayor = maxLado) para mandarla más rápido. Si algo falla, regresa la original. */
+export async function achicar(b: Blob, maxLado = 768, calidad = 0.75): Promise<Blob> {
+  try {
+    const img = await createImageBitmap(b)
+    const k = Math.min(1, maxLado / Math.max(img.width, img.height))
+    if (k === 1 && b.size < 300_000) return b
+    const c = document.createElement('canvas')
+    c.width = Math.round(img.width * k)
+    c.height = Math.round(img.height * k)
+    c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
+    return await new Promise((res) => c.toBlob((x) => res(x ?? b), 'image/jpeg', calidad))
+  } catch {
+    return b
+  }
+}

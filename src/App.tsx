@@ -12,10 +12,12 @@ import NuevaPropuesta from './screens/participa/NuevaPropuesta'
 import Propuesta from './screens/participa/Propuesta'
 import Tablero from './screens/vigila/Tablero'
 import Panel from './screens/panel/Panel'
+import Descargar from './screens/descargar/Descargar'
 
 function Rutas() {
   const { bienvenidaHecha } = usePreferencias()
-  if (!bienvenidaHecha) return <Bienvenida />
+  // La página de descarga se abre directo, sin pasar por la bienvenida
+  if (!bienvenidaHecha && !window.location.hash.startsWith('#/descargar')) return <Bienvenida />
   return (
     <HashRouter>
       <Routes>
@@ -29,6 +31,7 @@ function Rutas() {
         <Route path="/vigila" element={<Tablero />} />
         <Route path="/perfil" element={<Perfil />} />
         <Route path="/panel" element={<Panel />} />
+        <Route path="/descargar" element={<Descargar />} />
         <Route path="*" element={<Navigate to="/inicio" replace />} />
       </Routes>
       <NavInferior />

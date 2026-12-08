@@ -1,5 +1,5 @@
 import { QRCodeSVG } from 'qrcode.react'
-import Mascota from '../../components/Mascota'
+import BuguiVivo from '../../components/BuguiVivo'
 import Closet from './Closet'
 import { RequiereCuenta } from '../../components/Comunes'
 import { useSesion } from '../../lib/auth'
@@ -19,7 +19,7 @@ export default function MiImpacto({ onWrapped, onPremios }: { onWrapped: () => v
   return (
     <RequiereCuenta motivo="llevar la cuenta de lo que reciclas">
       <div className="vidrio tarjeta tarjeta-mascota">
-        <Mascota etapa={etapa} animo={animoDeHambre(hambre)} hambre={hambre} accesorios={perfil?.puesto ?? []} tam={130} />
+        <BuguiVivo etapa={etapa} animo={animoDeHambre(hambre)} hambre={hambre} accesorios={perfil?.puesto ?? []} tam={130} />
         <div>
           <div className="etiqueta">{NOMBRE_ETAPA[etapa]}</div>
           <div className="dato"><span className="v">{totales.kilos.toFixed(1)} kg</span><span className="k">reciclados</span></div>

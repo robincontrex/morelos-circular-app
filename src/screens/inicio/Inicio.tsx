@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import Mascota from '../../components/Mascota'
+import BuguiVivo from '../../components/BuguiVivo'
 import DaleDeComer from './DaleDeComer'
 import { IcoCalendario, IcoCamara, IcoDerecha, IcoFoco, IcoParticipa, IcoQR, IcoRecicla, IcoReloj, IcoVigila } from '../../components/Iconos'
 import Avatar from '../../components/Avatar'
@@ -81,7 +81,7 @@ export default function Inicio() {
           </div>
         </div>
         <div className="saludo-bugui">
-          <Mascota etapa={etapa} animo={animo} hambre={hambre} pose="saludo" accesorios={perfil?.puesto ?? []} tam={118} />
+          <BuguiVivo etapa={etapa} animo={animo} hambre={hambre} pose="saludo" accesorios={perfil?.puesto ?? []} tam={118} />
         </div>
       </section>
 

@@ -315,3 +315,25 @@ html.sin-animaciones *, html.sin-animaciones *::before, html.sin-animaciones *::
 .interruptor input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(31,26,29,.25); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
 .interruptor input:checked { background: var(--bugambilia); }
 .interruptor input:checked::after { transform: translateX(20px); }
+
+/* Bugui que se puede tocar */
+.bugui-boton { background: none; border: 0; padding: 0; cursor: pointer; display: inline-grid; -webkit-tap-highlight-color: transparent; }
+
+/* Botes dibujados (Aprende) */
+.botes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 12px 0 4px; }
+.bote-op { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; padding: 8px 2px; border-radius: 18px; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 600; color: var(--texto); line-height: 1.15; text-align: center; }
+.bote-op.activo { background: var(--bg); }
+.bote-op .bote { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.bote-op:active .bote, .bote-op.activo .bote { transform: translateY(-4px) scale(1.06); }
+.bote-op.activo .bote-tapa { transform: rotate(-14deg); }
+.bote-tapa { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+@keyframes bote-mece-k { 0%, 100% { transform: rotate(0) } 50% { transform: rotate(-3deg) } }
+.botes .bote-op:nth-child(1) .bote { animation: bote-mece-k 3s ease-in-out infinite; }
+.botes .bote-op:nth-child(2) .bote { animation: bote-mece-k 3s ease-in-out -.6s infinite; }
+.botes .bote-op:nth-child(3) .bote { animation: bote-mece-k 3s ease-in-out -1.2s infinite; }
+.botes .bote-op:nth-child(4) .bote { animation: bote-mece-k 3s ease-in-out -1.8s infinite; }
+.botes .bote-op:nth-child(5) .bote { animation: bote-mece-k 3s ease-in-out -2.4s infinite; }
+.bote-detalle { padding: 12px 14px; border-radius: 18px; background: var(--bg); font-size: 14px; }
+@keyframes bote-aparece-k { from { transform: scale(.6) translateY(10px); opacity: 0 } to { transform: none; opacity: 1 } }
+.bote-resultado { animation: bote-aparece-k .45s cubic-bezier(.2, .8, .2, 1); flex: none; }
+@media (prefers-reduced-motion: reduce) { .botes .bote { animation: none !important; } }

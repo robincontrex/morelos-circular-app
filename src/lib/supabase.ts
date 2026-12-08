@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { blobABase64 } from './camara'
+import { blobABase64, achicar } from './camara'
 import type { ResultadoIA } from '../logic/clasificar'
 
 const URL = import.meta.env.VITE_SUPABASE_URL as string | undefined
@@ -29,7 +29,7 @@ export async function subirFoto(uid: string, carpeta: string, b: Blob, tipo = 'i
 
 async function llamarIA<T>(accion: 'clasificar' | 'leerFecha', foto: Blob): Promise<T> {
   if (!configurado) throw new Error('sin_configurar')
-  const imagen_base64 = await blobABase64(foto)
+  const imagen_base64 = await blobABase64(await achicar(foto, accion === 'clasificar' ? 768 : 1280))
   const { data, error } = await supabase.functions.invoke('ia', { body: { accion, imagen_base64 } })
   if (error || data?.error) throw new Error(data?.error || error?.message || 'ia')
   return data as T
