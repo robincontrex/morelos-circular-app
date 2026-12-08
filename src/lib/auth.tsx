@@ -48,7 +48,7 @@ export async function entrarConGoogle() {
 }
 
 export async function pedirCodigo(email: string) {
-  const { error } = await supabase.auth.signInWithOtp({ email: email.trim().toLowerCase(), options: { shouldCreateUser: true } })
+  const { error } = await supabase.auth.signInWithOtp({ email: email.trim().toLowerCase(), options: { shouldCreateUser: true, emailRedirectTo: volverA() } })
   if (error) throw error
 }
 

@@ -19,7 +19,7 @@ function Entrar() {
       await pedirCodigo(email)
       setEnviado(true)
     } catch (e) {
-      setError('No se pudo enviar el código. Espera un minuto e intenta de nuevo. (' + (e as Error).message + ')')
+      setError('No se pudo enviar el correo. Espera un minuto e intenta de nuevo. (' + (e as Error).message + ')')
     } finally {
       setOcupado(false)
     }
@@ -39,16 +39,17 @@ function Entrar() {
   return (
     <div className="vidrio tarjeta">
       <h2 style={{ marginTop: 0 }}>Entra o crea tu cuenta</h2>
-      <p className="suave chico">Te mandamos un código a tu correo. Si eres de la UAEM, usa tu correo institucional para desbloquear lo de la universidad.</p>
+      <p className="suave chico">Te mandamos un enlace a tu correo. Si eres de la UAEM, usa tu correo institucional para desbloquear lo de la universidad.</p>
       {!enviado ? (
         <>
           <input className="campo" type="email" inputMode="email" autoComplete="email" placeholder="tucorreo@ejemplo.com" value={email} onChange={(e) => setEmail(e.target.value)} />
           <div style={{ height: 10 }} />
-          <button className="boton" onClick={pedir} disabled={ocupado}>{ocupado ? 'Enviando…' : 'Mandarme el código'}</button>
+          <button className="boton" onClick={pedir} disabled={ocupado}>{ocupado ? 'Enviando…' : 'Mandarme el enlace'}</button>
         </>
       ) : (
         <>
-          <p className="ok">Te enviamos un código a {email}. Revisa también tu carpeta de spam.</p>
+          <p className="ok">Te enviamos un correo a {email}. Ábrelo en este mismo teléfono o compu y toca el enlace para entrar. Revisa también tu carpeta de spam.</p>
+          <p className="suave chico">Si en el correo viene un código de 6 dígitos, también puedes escribirlo aquí.</p>
           <div style={{ height: 10 }} />
           <input className="campo" inputMode="numeric" autoComplete="one-time-code" placeholder="Código de 6 dígitos" value={codigo} onChange={(e) => setCodigo(e.target.value)} />
           <div style={{ height: 10 }} />

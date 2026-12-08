@@ -22,7 +22,7 @@ Son unos 20 minutos. Solo se hace una vez.
 3. Ve a **Authentication → URL Configuration**:
    - En **Site URL** pon `https://robincontrex.github.io/morelos-circular-app/`.
    - En **Redirect URLs** agrega la misma dirección y también `http://localhost:5174` (para probar en tu compu).
-4. Ve a **Authentication → Emails → Magic Link** y asegúrate de que el correo incluya el código: `{{ .Token }}`. Por ejemplo, puedes poner este texto: `Tu código para entrar a Morelos Circular es: {{ .Token }}`.
+4. No hace falta tocar los correos. Supabase ya no deja editarlos sin un servidor de correo propio (SMTP), y su correo de fábrica trae un enlace. La app entra con ese enlace: hay que abrirlo en el mismo teléfono o navegador donde se pidió. Si algún día configuras SMTP, puedes agregar `{{ .Token }}` a la plantilla y la app también acepta el código de 6 dígitos.
 5. Opcional: entrar con Google. Requiere crear credenciales en Google Cloud (es gratis, pero son más pasos). Si no lo activas, el botón de Google no va a funcionar, pero el código por correo sí.
 
 > El correo gratuito de Supabase manda pocos correos por hora. Si mucha gente se registra al mismo tiempo, algunos tendrán que esperar unos minutos.
