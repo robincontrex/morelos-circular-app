@@ -35,7 +35,7 @@ Son unos 20 minutos. Solo se hace una vez.
 5. En **Edge Functions** da clic en **Deploy a new function → Via Editor**.
 6. Ponle de nombre `ia`, borra el código de ejemplo y pega el contenido de `supabase/functions/ia/index.ts`.
 7. Da clic en **Deploy**.
-8. En la configuración de la función deja **Verify JWT** activado. La función además revisa que la persona tenga cuenta y le pone un límite de 30 fotos al día, para que nadie gaste la cuota gratis de Gemini.
+8. En la configuración de la función **apaga** "Verificar JWT con secreto heredado" (Verify JWT). Los proyectos nuevos de Supabase firman las sesiones con claves nuevas (ECC) y ese interruptor solo acepta las del secreto viejo, así que bloquearía a todos. No queda abierta: la propia función revisa con `getUser` que la persona tenga cuenta y le pone un límite de 30 fotos al día, para que nadie gaste la cuota gratis de Gemini.
 
 ## 5. Conectar la app con Supabase
 1. En Supabase da clic en **Connect** (arriba) o ve a **Project Settings → API Keys**. Copia el **Project URL** y la clave **publishable** (empieza con `sb_publishable_`) o, si te aparece, la **anon public**.
