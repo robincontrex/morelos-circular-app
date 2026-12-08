@@ -194,3 +194,11 @@ details summary::-webkit-details-marker { display: none; }
 .tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
 .tabla th, .tabla td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--linea); white-space: nowrap; }
 .tabla th { color: var(--suave); font-weight: 500; }
+
+/* ───── Clóset de Bugui ───── */
+.closet-prendas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+.prenda { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 18px; border: 0; background: var(--bg); color: var(--negro); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; }
+.prenda .chico { font-weight: 500; color: var(--suave); }
+.prenda.puesta { background: var(--negro); color: #fff; }
+.prenda.puesta .chico { color: var(--lima); }
+.prenda.bloqueada { opacity: .55; }

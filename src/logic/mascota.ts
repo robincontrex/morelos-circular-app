@@ -52,3 +52,9 @@ export const CONSEJOS = [
   'Si la basura se queda junto a la barranca y llueve, termina en el agua. ¡Repórtalo!',
   'Morelos genera más de 2 mil toneladas de basura al día. Separar sí cambia las cosas.',
 ]
+
+/** Pone la prenda si no la trae, o se la quita si ya la trae. Sin duplicados, orden estable. */
+export function alternarPuesto(puesto: string[], a: string): string[] {
+  const unicos = [...new Set(puesto)]
+  return unicos.includes(a) ? unicos.filter((x) => x !== a) : [...unicos, a]
+}

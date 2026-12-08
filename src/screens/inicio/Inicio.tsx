@@ -81,7 +81,7 @@ export default function Inicio() {
           <div style={{ fontSize: 22, fontWeight: 600 }}>{NOMBRE_MASCOTA}</div>
           <div className="globo">{fraseMascota(animo, nombre)}</div>
         </div>
-        <Mascota etapa={etapa} animo={animo} pose="saludo" accesorios={perfil?.accesorios ?? []} tam={130} />
+        <Mascota etapa={etapa} animo={animo} pose="saludo" accesorios={perfil?.puesto ?? []} tam={130} />
       </section>
 
       <div className="rejilla2" style={{ marginBottom: 12 }}>

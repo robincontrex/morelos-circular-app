@@ -39,7 +39,7 @@ export default function Wrapped({ onCerrar }: { onCerrar: () => void }) {
       <div ref={tarjeta} className="wrapped">
         <div className="etiqueta" style={{ color: '#2c3a10' }}>Mi Morelos Circular · {new Date().getFullYear()}</div>
         <h2>{perfil?.nombre?.split(' ')[0] || 'Yo'} ya separa su basura</h2>
-        <Mascota etapa={etapaMascota(totales.kilos)} animo="feliz" pose="saludo" accesorios={perfil?.accesorios ?? []} tam={170} animar={false} />
+        <Mascota etapa={etapaMascota(totales.kilos)} animo="feliz" pose="saludo" accesorios={perfil?.puesto ?? []} tam={170} animar={false} />
         <div className="wrapped-dato"><b>{totales.kilos.toFixed(1)} kg</b> reciclados</div>
         <div className="wrapped-dato"><b>{eq.botellas}</b> botellas PET que no llegaron a una barranca</div>
         <div className="wrapped-dato"><b>{totales.reportes}</b> reportes · <b>{totales.firmas}</b> firmas vecinales</div>

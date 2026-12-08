@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { animoDeHambre, diasDesde, etapaMascota, fraseMascota, hambreDesde } from './mascota'
+import { alternarPuesto, animoDeHambre, diasDesde, etapaMascota, fraseMascota, hambreDesde } from './mascota'
 
 test('etapas por kilos', () => {
   expect(etapaMascota(0)).toBe(0)
@@ -42,4 +42,11 @@ test('días desde una fecha', () => {
 
 test('la frase depende del ánimo', () => {
   expect(fraseMascota('triste', 'Ana')).toMatch(/Ana/)
+})
+
+test('poner y quitar ropa', () => {
+  expect(alternarPuesto([], 'gorro')).toEqual(['gorro'])
+  expect(alternarPuesto(['gorro', 'lentes'], 'gorro')).toEqual(['lentes'])
+  expect(alternarPuesto(['lentes'], 'capa')).toEqual(['lentes', 'capa'])
+  expect(alternarPuesto(['lentes', 'lentes'], 'capa')).toEqual(['lentes', 'capa'])
 })

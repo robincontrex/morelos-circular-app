@@ -23,7 +23,7 @@ export default function Recicla() {
             ))}
           </div>
           {p === 'mapa' && <Mapa />}
-          {p === 'impacto' && <MiImpacto onWrapped={() => setWrapped(true)} />}
+          {p === 'impacto' && <MiImpacto onWrapped={() => setWrapped(true)} onPremios={() => setP('premios')} />}
           {p === 'premios' && <Premios />}
           {p === 'programas' && <Programas />}
         </>
