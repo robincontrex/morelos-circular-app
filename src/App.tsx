@@ -1,6 +1,8 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import NavInferior from './components/NavInferior'
 import { ProveedorSesion } from './lib/auth'
+import { ProveedorPreferencias, usePreferencias } from './lib/preferencias'
+import Bienvenida from './screens/bienvenida/Bienvenida'
 import Perfil from './screens/perfil/Perfil'
 import Inicio from './screens/inicio/Inicio'
 import DondeVa from './screens/aprende/DondeVa'
@@ -11,9 +13,10 @@ import Propuesta from './screens/participa/Propuesta'
 import Tablero from './screens/vigila/Tablero'
 import Panel from './screens/panel/Panel'
 
-export default function App() {
+function Rutas() {
+  const { bienvenidaHecha } = usePreferencias()
+  if (!bienvenidaHecha) return <Bienvenida />
   return (
-    <ProveedorSesion>
     <HashRouter>
       <Routes>
         <Route path="/" element={<Navigate to="/inicio" replace />} />
@@ -30,6 +33,15 @@ export default function App() {
       </Routes>
       <NavInferior />
     </HashRouter>
+  )
+}
+
+export default function App() {
+  return (
+    <ProveedorSesion>
+      <ProveedorPreferencias>
+        <Rutas />
+      </ProveedorPreferencias>
     </ProveedorSesion>
   )
 }

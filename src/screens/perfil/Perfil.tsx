@@ -3,6 +3,31 @@ import { Link } from 'react-router-dom'
 import { AvisoConfig, Encabezado } from '../../components/Comunes'
 import { entrarConGoogle, esStaff, pedirCodigo, salir, useSesion, verificarCodigo } from '../../lib/auth'
 import { configurado, supabase } from '../../lib/supabase'
+import EditorAvatar from '../../components/EditorAvatar'
+import EditorColonia from '../../components/EditorColonia'
+import OpcionesAccesibilidad from '../../components/OpcionesAccesibilidad'
+import { usePreferencias } from '../../lib/preferencias'
+
+function MisAjustes() {
+  const { avatar, setAvatar, colonia, setColonia } = usePreferencias()
+  return (
+    <>
+      <details className="vidrio tarjeta" style={{ marginTop: 14 }}>
+        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Tu avatar</summary>
+        <EditorAvatar avatar={avatar} onCambio={setAvatar} />
+      </details>
+      <details className="vidrio tarjeta">
+        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Tu colonia{colonia ? `: ${[colonia.colonia, colonia.municipio].filter(Boolean).join(', ')}` : ''}</summary>
+        <div style={{ height: 10 }} />
+        <EditorColonia valor={colonia} onCambio={setColonia} />
+      </details>
+      <section className="vidrio tarjeta" aria-labelledby="titulo-acc">
+        <div id="titulo-acc" style={{ fontWeight: 600 }}>Accesibilidad</div>
+        <OpcionesAccesibilidad />
+      </section>
+    </>
+  )
+}
 
 function Entrar() {
   const [email, setEmail] = useState('')
@@ -114,11 +139,12 @@ export default function Perfil() {
           <button className="boton secundario" onClick={salir}>Cerrar sesión</button>
         </>
       )}
+      <MisAjustes />
       <div className="vidrio tarjeta" style={{ marginTop: 14 }}>
         <div className="etiqueta">Aviso de privacidad</div>
         <p className="suave chico">
           Responsable: Equipo 5 Morelos Circular (FCAeI, UAEM). Guardamos tu correo, tu nombre, las fotos que tomas y, al firmar o reportar,
-          una ubicación aproximada. Nunca pedimos ni guardamos tu calle o número. Tu nombre solo aparece en un oficio si tú lo decides.
+          una ubicación aproximada. Nunca pedimos ni guardamos tu calle o número. Tu avatar, tu colonia y tus opciones de accesibilidad se quedan solo en tu teléfono. Tu nombre solo aparece en un oficio si tú lo decides.
           Las fotos se analizan con la inteligencia artificial de Google (Gemini); en su nivel gratuito Google puede usarlas para mejorar su servicio.
           Para borrar tus datos, escríbenos desde el perfil de Instagram @morelos.circular.
         </p>

@@ -112,7 +112,7 @@ h3 { font-size: 18px; font-weight: 600; margin: 22px 0 10px; }
 .encabezado { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
 .avatar {
   width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; flex: none;
-  background: var(--lima); color: var(--negro); font-weight: 600;
+  background: var(--lima); color: var(--negro); font-weight: 600; overflow: hidden;
 }
 .pestanas { display: flex; gap: 4px; padding: 5px; border-radius: 999px; margin-bottom: 16px; background: var(--superficie); }
 .pestanas button { flex: 1; border: 0; background: transparent; padding: 11px 4px; font-size: 13px; white-space: nowrap; border-radius: 999px; color: var(--suave); font-weight: 500; cursor: pointer; }
@@ -212,3 +212,22 @@ details summary::-webkit-details-marker { display: none; }
 .hambre { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; font-weight: 600; color: #2c3a10; }
 .hambre .barra { flex: 1; background: rgba(255,255,255,.55); }
 .hambre .barra i { background: var(--negro); }
+
+/* Accesibilidad: letra grande, sin animaciones, foco visible y áreas táctiles amplias */
+html.letra-grande .pantalla, html.letra-grande .nav-inferior { zoom: 1.2; }
+html.sin-animaciones *, html.sin-animaciones *::before, html.sin-animaciones *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+:focus-visible { outline: 3px solid var(--bugambilia); outline-offset: 2px; }
+.chip, .boton, .muestra { min-height: 40px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Bienvenida y avatar */
+.bienvenida { min-height: 100vh; background: var(--bg); }
+.editor-avatar fieldset { border: 0; padding: 0; margin: 14px 0 0; }
+.editor-avatar legend { font-size: 13px; font-weight: 600; color: var(--suave); margin-bottom: 8px; padding: 0; }
+.muestra { width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; padding: 0; }
+.muestra.activo { border-color: var(--negro); box-shadow: 0 0 0 2px #fff inset; }
+.interruptor { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
+.interruptor:last-child { border-bottom: 0; }
+.interruptor input { width: 26px; height: 26px; accent-color: var(--negro); flex: none; }

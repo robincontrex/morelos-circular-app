@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useSesion } from '../lib/auth'
+import { usePreferencias } from '../lib/preferencias'
+import Avatar from './Avatar'
 import { configurado } from '../lib/supabase'
 
 export function PorConfirmar({ texto = 'Por confirmar' }: { texto?: string }) {
@@ -8,8 +10,7 @@ export function PorConfirmar({ texto = 'Por confirmar' }: { texto?: string }) {
 }
 
 export function Encabezado({ etiqueta, titulo, resaltado }: { etiqueta?: string; titulo: string; resaltado?: string }) {
-  const { usuario, perfil } = useSesion()
-  const inicial = (perfil?.nombre || usuario?.email || '?').slice(0, 1).toUpperCase()
+  const { avatar } = usePreferencias()
   return (
     <header className="encabezado">
       <div>
@@ -19,7 +20,7 @@ export function Encabezado({ etiqueta, titulo, resaltado }: { etiqueta?: string;
         </h1>
       </div>
       <Link to="/perfil" className="avatar" aria-label="Mi perfil">
-        {usuario ? inicial : '👤'}
+        <Avatar avatar={avatar} tam={44} />
       </Link>
     </header>
   )

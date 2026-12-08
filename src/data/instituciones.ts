@@ -14,8 +14,8 @@ export const INSTITUCIONES: Institucion[] = [
     nombre: 'Ayudantía municipal de tu colonia', nivel: 'Colonia',
     que_hace: 'El ayudante representa a la colonia ante el Ayuntamiento y puede presentar una petición a nombre de todos.',
     cuando_acudir: 'Primero que nada: para problemas de tu colonia y para entregar un oficio firmado por vecinos.',
-    contacto: 'Pregunta en tu colonia dónde está la ayudantía (por ejemplo, Acapantzingo tiene una).',
-    fuente: 'Ayuntamiento de Cuernavaca', por_confirmar: true,
+    contacto: 'En Cuernavaca eligen ayudante: Acapantzingo, Amatitlán, Chamilpa, Chapultepec, Chipitlán, San Antón, Ahuacatitlán, Tetela del Monte, Tlaltenango, Buena Vista del Monte y Ahuatepec. En otras colonias, ve directo al Ayuntamiento.',
+    fuente: 'Convocatoria de Ayudantes Municipales 2025, Ayuntamiento de Cuernavaca', por_confirmar: false,
   },
   {
     nombre: 'Ayuntamiento de Cuernavaca · Desarrollo Sustentable y Servicios Públicos', nivel: 'Municipal',
@@ -35,8 +35,8 @@ export const INSTITUCIONES: Institucion[] = [
     nombre: 'Secretaría de Desarrollo Sustentable de Morelos (SDS)', nivel: 'Estatal',
     que_hace: 'Política ambiental del estado y programas como Trueque Verde, Llantatón, Ponte las Pilas, Reciclatrón y Parques Raíces.',
     cuando_acudir: 'Para sumarte a sus programas o proponer acciones a nivel estatal.',
-    contacto: 'Tel. 777 312 63 23. Av. Palmira 10, Col. Miguel Hidalgo, Cuernavaca (lunes a viernes, 8:00 a 15:00).',
-    fuente: 'morelos.gob.mx, consultado con Perplexity el 8 de diciembre de 2026', por_confirmar: true,
+    contacto: 'Tel. 777 312 37 56. Para denuncias ambientales usa PROPAEM: 777 317 55 99.',
+    fuente: 'Documento oficial de la SDS en mir.morelos.gob.mx, mayo de 2026', por_confirmar: false,
   },
   {
     nombre: 'Procuraduría de Protección al Ambiente de Morelos (PROPAEM)', nivel: 'Estatal',
@@ -49,7 +49,7 @@ export const INSTITUCIONES: Institucion[] = [
     nombre: 'Comisión Nacional del Agua (CONAGUA)', nivel: 'Federal',
     que_hace: 'Se encarga de los cauces de ríos y barrancas que son zona federal.',
     cuando_acudir: 'Basura o descargas dentro del cauce de una barranca o río.',
-    contacto: 'Oficina de CONAGUA en Morelos. Por confirmar.',
+    contacto: 'No hay un teléfono oficial publicado de su oficina en Morelos. Denuncia primero ante PROPAEM (777 317 55 99), que puede turnarlo a CONAGUA.',
     fuente: 'Investigación del equipo, diciembre de 2026', por_confirmar: true,
   },
   {

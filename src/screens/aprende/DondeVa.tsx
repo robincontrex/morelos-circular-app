@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useEffect, useMemo, useState } from 'react'
 import Camara from '../../components/Camara'
 import { Encabezado, PorConfirmar } from '../../components/Comunes'
+import BotonLeer from '../../components/BotonLeer'
 import Mascota from '../../components/Mascota'
 import { DESTINO, type Residuo } from '../../data/residuos'
 import { useSesion } from '../../lib/auth'
@@ -95,10 +96,10 @@ export default function DondeVa() {
       )}
 
       {resultado && b && (
-        <div className="vidrio tarjeta">
+        <div className="vidrio tarjeta" role="status">
           {foto && <img src={foto} alt="Tu foto" className="foto" style={{ maxHeight: 220, marginBottom: 12 }} />}
           <div className="fila">
-            <span className="punto-color" style={{ background: b.hex, width: 64, height: 64, boxShadow: `0 0 24px ${b.hex}88` }} />
+            <span className="punto-color" aria-hidden="true" style={{ background: b.hex, width: 64, height: 64, boxShadow: `0 0 24px ${b.hex}88` }} />
             <div>
               <div className="suave chico">{resultado.titulo}</div>
               <div style={{ fontSize: 20, fontWeight: 800 }}>{b.nombre}</div>
@@ -109,6 +110,7 @@ export default function DondeVa() {
           <div className="separador" />
           <div className="etiqueta">¿A dónde va después?</div>
           <p className="suave" style={{ marginBottom: 0 }}>{DESTINO[resultado.categoria]}</p>
+          <div style={{ marginTop: 8 }}><BotonLeer texto={`${resultado.titulo}: ${b.nombre}. ${resultado.consejo ?? ''} ${DESTINO[resultado.categoria]}`} /></div>
           {resultado.fuente === 'ia' && <p className="suave chico">Lo identificó la inteligencia artificial; si no es correcto, búscalo escribiendo.</p>}
         </div>
       )}

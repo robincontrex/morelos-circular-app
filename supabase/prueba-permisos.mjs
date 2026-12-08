@@ -65,3 +65,8 @@ ok('no inserta comidas directo', String(await como(B, `insert into comidas(usuar
 ok('A no ve comidas de B', (await como(A, `select * from comidas`)).length === 0)
 ok('comer cuenta como actividad', (await como(B, `select ultima_actividad from mis_totales`))[0]?.ultima_actividad != null)
 ok('comer no da puntos', (await como(B, `select mis_puntos() n`))[0]?.n === 0)
+// ── Reporte con problema, autoridad y folio ──
+ok('reporte con folio', (await como(A, `insert into reportes(foto_path,lat,lng,problema,autoridad,folio) values ('x',18.9,-99.2,'barranca','PROPAEM','F-123') returning folio`))[0]?.folio === 'F-123')
+ok('folio largo rechazado', String(await como(A, `insert into reportes(foto_path,lat,lng,folio) values ('x',18.9,-99.2,'${'9'.repeat(41)}')`)).startsWith('ERR'))
+ok('problema inventado rechazado', String(await como(A, `insert into reportes(foto_path,lat,lng,problema) values ('x',18.9,-99.2,'otro')`)).startsWith('ERR'))
+ok('B no ve el folio de A', (await como(B, `select folio from reportes where folio='F-123'`)).length === 0)

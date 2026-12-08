@@ -151,6 +151,9 @@ create table if not exists public.reportes (
   respuesta text,
   creado timestamptz not null default now()
 );
+alter table public.reportes add column if not exists problema text check (problema in ('tiradero','barranca','quema','camion'));
+alter table public.reportes add column if not exists autoridad text check (char_length(autoridad) <= 120);
+alter table public.reportes add column if not exists folio text check (char_length(folio) <= 40);
 alter table reportes enable row level security;
 drop policy if exists reportes_ver on reportes;
 create policy reportes_ver on reportes for select
@@ -164,7 +167,7 @@ create policy reportes_staff on reportes for update using (es_staff());
 -- Vista pública sin el id de quien reporta
 create or replace view public.reportes_publicos as
   select id, foto_path, tipo_residuo, round(lat::numeric,3)::float8 as lat, round(lng::numeric,3)::float8 as lng,
-         municipio, colonia, cercanos, sin_camion, estado, respuesta, creado
+         municipio, colonia, cercanos, sin_camion, estado, respuesta, creado, problema, autoridad, folio
   from reportes where estado in ('publicado','atendido');
 
 -- ───────────── Haz que pase: propuestas ─────────────
