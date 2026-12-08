@@ -1,3 +1,4 @@
+import { IcoDerecha } from '../../components/Iconos'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AvisoConfig, Encabezado } from '../../components/Comunes'
@@ -13,11 +14,11 @@ function MisAjustes() {
   return (
     <>
       <details className="vidrio tarjeta" style={{ marginTop: 14 }}>
-        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Tu avatar</summary>
+        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Tu avatar<IcoDerecha /></summary>
         <EditorAvatar avatar={avatar} onCambio={setAvatar} />
       </details>
       <details className="vidrio tarjeta">
-        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Tu colonia{colonia ? `: ${[colonia.colonia, colonia.municipio].filter(Boolean).join(', ')}` : ''}</summary>
+        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Tu colonia{colonia ? `: ${[colonia.colonia, colonia.municipio].filter(Boolean).join(', ')}` : ''}<IcoDerecha /></summary>
         <div style={{ height: 10 }} />
         <EditorColonia valor={colonia} onCambio={setColonia} />
       </details>
@@ -117,7 +118,7 @@ export default function Perfil() {
             <p style={{ margin: '6px 0' }}><b>{perfil?.nombre}</b></p>
             <p className="suave chico" style={{ margin: 0 }}>{usuario.email}</p>
             <div className="fila envolver" style={{ marginTop: 10 }}>
-              {perfil?.es_uaem && <span className="chip activo">🎓 Comunidad UAEM</span>}
+              {perfil?.es_uaem && <span className="chip activo">Comunidad UAEM</span>}
               {perfil?.rol === 'equipo' && <span className="chip activo">Equipo Morelos Circular</span>}
               {perfil?.rol === 'institucion' && <span className="chip activo">Institución</span>}
             </div>

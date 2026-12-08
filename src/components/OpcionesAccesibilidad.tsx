@@ -4,7 +4,7 @@ import type { Preferencias } from '../logic/preferencias'
 const OPCIONES: [keyof Preferencias, string, string][] = [
   ['letraGrande', 'Letra grande', 'Todo se ve más grande y fácil de leer.'],
   ['sinAnimaciones', 'Sin animaciones', 'Quita movimientos y efectos, por si te marean o distraen.'],
-  ['leerVoz', 'Leer en voz alta', 'Aparece un botón 🔊 para escuchar los mensajes y las respuestas.'],
+  ['leerVoz', 'Leer en voz alta', 'Aparece un botón para escuchar los mensajes y las respuestas.'],
 ]
 
 export default function OpcionesAccesibilidad() {

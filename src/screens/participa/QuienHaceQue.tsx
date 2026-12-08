@@ -45,15 +45,15 @@ function TuColonia() {
 
       <p style={{ margin: '10px 0 6px' }}><b>2. Si es basura en la calle: tu Ayuntamiento</b></p>
       {tel?.telefono ? (
-        <a className="boton chico" href={`tel:${sinEspacios(tel.telefono)}`}>📞 {colonia.municipio}: {tel.telefono}</a>
+        <a className="boton chico" href={`tel:${sinEspacios(tel.telefono)}`}>{colonia.municipio}: {tel.telefono}</a>
       ) : (
         <p className="chico" style={{ marginTop: 0 }}>Aún no tenemos el teléfono verificado de {colonia.municipio}. <PorConfirmar /></p>
       )}
 
       <p style={{ margin: '10px 0 6px' }}><b>3. Si no responden o es en una barranca: PROPAEM</b></p>
       <div className="fila envolver">
-        <a className="boton chico" href={`tel:${sinEspacios(PROPAEM.telefono)}`}>📞 {PROPAEM.telefono}</a>
-        <a className="boton chico secundario" href={`mailto:${PROPAEM.correo}`}>✉️ Correo</a>
+        <a className="boton chico" href={`tel:${sinEspacios(PROPAEM.telefono)}`}>{PROPAEM.telefono}</a>
+        <a className="boton chico secundario" href={`mailto:${PROPAEM.correo}`}>Correo</a>
       </div>
       <button className="chip" style={{ marginTop: 10 }} onClick={() => setColonia(null)}>Cambiar colonia</button>
     </section>

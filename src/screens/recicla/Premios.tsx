@@ -1,3 +1,4 @@
+import { IcoRegalo } from '../../components/Iconos'
 import { useEffect, useState } from 'react'
 import { AvisoConfig, Cargando, RequiereCuenta } from '../../components/Comunes'
 import { useSesion } from '../../lib/auth'
@@ -7,7 +8,6 @@ import { configurado, SIN_CONEXION, supabase } from '../../lib/supabase'
 type Premio = { id: string; titulo: string; descripcion: string | null; costo_puntos: number; tipo: string; accesorio: string | null }
 type Canje = { titulo: string; codigo: string | null; tipo: string }
 
-const ICONO: Record<string, string> = { accesorio: '🎩', codigo: '🏷️', constancia: '📜', rifa: '🎟️' }
 
 export default function Premios() {
   const { recargarPerfil } = useSesion()
@@ -54,7 +54,7 @@ export default function Premios() {
       <div style={{ marginTop: 12 }}>
         {premios?.map((p) => (
           <div className="vidrio tarjeta lista-item" key={p.id} style={{ marginBottom: 10 }}>
-            <div style={{ fontSize: 30 }}>{ICONO[p.tipo] ?? '🎁'}</div>
+            <div className="accion-ico t-rosa" aria-hidden="true" style={{ width: 52, height: 52 }}><IcoRegalo /></div>
             <div style={{ flex: 1 }}>
               <b>{p.titulo}</b>
               {p.descripcion && <div className="chico suave">{p.descripcion}</div>}

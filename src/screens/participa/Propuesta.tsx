@@ -97,7 +97,7 @@ export default function Propuesta() {
       <div className="vidrio tarjeta" style={{ marginTop: 12 }}>
         <span className="chip activo">{ESTADO[p.estado]}</span>
         <p>{p.descripcion}</p>
-        <div className="chico suave">📍 {[p.colonia, p.municipio].filter(Boolean).join(', ')}</div>
+        <div className="chico suave">{[p.colonia, p.municipio].filter(Boolean).join(', ')}</div>
       </div>
 
       {dias !== null && (
@@ -129,7 +129,7 @@ export default function Propuesta() {
             ))}
           </div>
         )}
-        {usuario && p.estado !== 'pendiente' && <button className="boton secundario" style={{ marginTop: 10 }} onClick={() => setCamara('evidencia')}>📸 Agregar evidencia</button>}
+        {usuario && p.estado !== 'pendiente' && <button className="boton secundario" style={{ marginTop: 10 }} onClick={() => setCamara('evidencia')}>Agregar evidencia</button>}
       </div>
 
       <div className="vidrio tarjeta" style={{ marginTop: 12 }}>
@@ -137,7 +137,7 @@ export default function Propuesta() {
         <div className="dato"><span className="v">{total}</span><span className="k">vecinos verificados de la zona</span></div>
         <p className="chico suave">Solo se muestra cuántos firmaron. Cada quien decide si su nombre va en el oficio.</p>
         {p.estado === 'pendiente' && <p className="chico">Las firmas se abren cuando el equipo revise la propuesta.</p>}
-        {abierta && (yaFirme ? <p className="ok">✅ Ya firmaste esta propuesta.</p>
+        {abierta && (yaFirme ? <p className="ok">Ya firmaste esta propuesta.</p>
           : usuario ? <Firmar propuesta={p} onListo={() => { setYaFirme(true); recargar() }} />
           : <Link className="boton" to="/perfil">Entra para firmar</Link>)}
       </div>
@@ -149,7 +149,7 @@ export default function Propuesta() {
         <div className="chico" style={{ marginTop: 6 }}><b>Qué pedir:</b> {guia.que_pedir}</div>
         <div className="chico" style={{ marginTop: 6 }}><b>Qué llevar:</b></div>
         <ul className="chico" style={{ margin: '4px 0' }}>{guia.que_llevar.map((x) => <li key={x}>{x}</li>)}</ul>
-        <p className="chico">💡 Primero acudan con el ayudante municipal de la colonia. Puede presentar el oficio a nombre de todos y así nadie se expone solo.</p>
+        <p className="chico">Primero acudan con el ayudante municipal de la colonia. Puede presentar el oficio a nombre de todos y así nadie se expone solo.</p>
         {guia.por_confirmar && <PorConfirmar />}
       </div>
 
@@ -203,7 +203,7 @@ function Firmar({ propuesta, onListo }: { propuesta: Detalle; onListo: () => voi
     }
   }
 
-  if (!abierto) return (<>{aviso && <p className="aviso">{aviso}</p>}<button className="boton" onClick={empezar}>✍️ Firmar</button></>)
+  if (!abierto) return (<>{aviso && <p className="aviso">{aviso}</p>}<button className="boton" onClick={empezar}>Firmar</button></>)
   return (
     <div>
       <div className="etiqueta">Nombre completo</div>
@@ -248,8 +248,8 @@ function Autor({ p, total, resumen, onAcuse }: { p: Detalle; total: number; resu
         <input type="checkbox" checked={reserva} onChange={(e) => setReserva(e.target.checked)} />
         Pedir reserva de identidad (LGEEPA art. 190)
       </label>
-      <button className="boton" onClick={oficio}>📄 Generar oficio en PDF</button>
-      {p.estado === 'abierta' && <button className="boton secundario" style={{ marginTop: 8 }} onClick={onAcuse}>📬 Ya lo entregué: subir acuse</button>}
+      <button className="boton" onClick={oficio}>Generar oficio en PDF</button>
+      {p.estado === 'abierta' && <button className="boton secundario" style={{ marginTop: 8 }} onClick={onAcuse}>Ya lo entregué: subir acuse</button>}
       {aviso && <p className="aviso">{aviso}</p>}
     </div>
   )
@@ -336,7 +336,7 @@ function Jornadas({ p, jornadas, conteo, mias, soyAutor, onCambio }: { p: Detall
             <div style={{ flex: 1 }}>
               <b>{j.titulo}</b>
               <div className="chico suave">{new Date(j.fecha).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })}{j.lugar ? ` · ${j.lugar}` : ''}</div>
-              <div className="chico">🙋 {n} van</div>
+              <div className="chico">{n} van</div>
             </div>
             {usuario && <button className={'chip' + (ya ? ' activo' : '')} onClick={() => voy(j, ya)}>{ya ? '✓ Voy' : 'Voy'}</button>}
           </div>

@@ -62,15 +62,15 @@ export default function Tablero() {
 
       <h3>Por municipio</h3>
       <div className="vidrio tarjeta" style={{ overflowX: 'auto' }}>
-        <table className="tabla">
-          <thead><tr><th>Municipio</th><th>Reportes</th><th>Atendidos</th><th>Abiertas</th><th>Máx. días</th></tr></thead>
+        <div className="tabla-caja"><table className="tabla">
+          <thead><tr><th>Municipio</th><th>Reportes</th><th>Atendidos</th><th>Abiertas</th><th>Días máx.</th></tr></thead>
           <tbody>
             {[...(filas ?? [])].sort((a, b) => b.reportes - a.reportes).map((f) => (
               <tr key={f.municipio}><td>{f.municipio}</td><td>{f.reportes}</td><td>{f.atendidos}</td><td>{f.propuestas_abiertas}</td><td>{f.max_dias_sin_respuesta ?? '–'}</td></tr>
             ))}
             {filas?.length === 0 && <tr><td colSpan={5} className="suave">Aún sin datos.</td></tr>}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       <h3>Mapa de reportes</h3>

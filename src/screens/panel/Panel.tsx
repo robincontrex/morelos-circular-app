@@ -169,7 +169,7 @@ function Entrega() {
     if (!(k > 0 && k <= 500)) { setAviso('Kilos entre 0.1 y 500.'); return }
     const { error } = await supabase.from('entregas').insert({ usuario: persona.id, punto: punto || null, kilos: k, categoria, registrado_por: usuario.id })
     if (error) { setAviso(error.message.includes('fetch') ? SIN_CONEXION : error.message); return }
-    setAviso(`✅ ${k} kg registrados a ${persona.nombre} (+${Math.floor(k * 10)} puntos).`); setPersona(null); setKilos('')
+    setAviso(`${k} kg registrados a ${persona.nombre} (+${Math.floor(k * 10)} puntos).`); setPersona(null); setKilos('')
   }
 
   return (

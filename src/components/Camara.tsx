@@ -52,7 +52,7 @@ export default function Camara({ onFoto, onCerrar, texto = 'Toma la foto' }: Pro
           </div>
           <div className="fila" style={{ marginTop: 10 }}>
             {onCerrar && <button className="boton secundario" onClick={onCerrar}>Cancelar</button>}
-            <button className="boton" onClick={disparar} disabled={!listo}>📸 {texto}</button>
+            <button className="boton" onClick={disparar} disabled={!listo}>{texto}</button>
           </div>
         </>
       )}

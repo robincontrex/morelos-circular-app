@@ -64,7 +64,7 @@ function Formulario() {
       <textarea className="campo" rows={4} maxLength={2000} value={descripcion} onChange={(e) => setDescripcion(e.target.value)}
         placeholder="Cuenta qué pasa, desde cuándo y qué piden. No pongas nombres ni direcciones de personas." />
       <div className="fila" style={{ marginTop: 12 }}>
-        <button className="boton secundario" onClick={() => setCamara(true)}>{foto ? '✅ Foto lista, cambiar' : '📸 Agregar foto'}</button>
+        <button className="boton secundario" onClick={() => setCamara(true)}>{foto ? 'Foto lista, cambiar' : 'Agregar foto'}</button>
       </div>
       <p className="chico suave">Se guarda la zona aproximada (unos 100 m), no tu dirección. Antes de publicarse, el equipo la revisa.</p>
       {aviso && <p className="aviso">{aviso}</p>}

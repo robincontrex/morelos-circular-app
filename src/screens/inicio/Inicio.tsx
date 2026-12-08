@@ -72,7 +72,7 @@ export default function Inicio() {
 
       <section className="saludo">
         <div className="saludo-texto">
-          <div className="saludo-hola">{saludo}{nombre ? `, ${nombre}` : ''}</div>
+          <div className="saludo-hola">{saludo}</div>
           <h1>¡Hola{nombre ? `, ${nombre}` : ''}!</h1>
           <div className="saludo-chips">
             <span>{kgMes} kg este mes</span>
@@ -103,6 +103,8 @@ export default function Inicio() {
             <circle cx="70" cy="70" r={R2} stroke="var(--lima-suave)" strokeWidth="12" />
             {activos.size > 0 && <circle cx="70" cy="70" r={R2} stroke="var(--lima)" strokeWidth="12"
               strokeDasharray={`${(C2 * activos.size) / 7} ${C2}`} transform="rotate(-90 70 70)" />}
+            <text x="70" y="68" textAnchor="middle" fontSize="22" fontWeight="700">{totales.kilos.toFixed(1)}</text>
+            <text x="70" y="88" textAnchor="middle" fontSize="11" fontWeight="500" fill="var(--suave)">{sig ? `de ${sig} kg` : 'kg'}</text>
           </svg>
           <div className="hoy-datos">
             <div className="hoy-dato">

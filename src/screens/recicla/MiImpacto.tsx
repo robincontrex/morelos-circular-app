@@ -47,7 +47,7 @@ export default function MiImpacto({ onWrapped, onPremios }: { onWrapped: () => v
         ))}
       </div>
 
-      <button className="boton" style={{ marginTop: 14 }} onClick={onWrapped}>✨ Crear mi resumen para compartir</button>
+      <button className="boton" style={{ marginTop: 14 }} onClick={onWrapped}>Crear mi resumen para compartir</button>
 
       {usuario && (
         <div className="vidrio tarjeta" style={{ marginTop: 14, textAlign: 'center' }}>

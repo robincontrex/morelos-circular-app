@@ -34,7 +34,7 @@ export default function HazQuePase() {
       <div className="vidrio tarjeta">
         <h3 style={{ marginTop: 0 }}>Haz que pase</h3>
         <p className="chico suave">Propón algo para tu colonia, junta evidencia y firmas de vecinos verificados, y la app arma el oficio para entregarlo. Después cuenta los días hasta que respondan.</p>
-        <Link className="boton" to="/participa/nueva">✍️ Proponer algo</Link>
+        <Link className="boton" to="/participa/nueva">Proponer algo</Link>
       </div>
       {!configurado && <AvisoConfig />}
       {error && <p className="aviso">{error}</p>}
@@ -48,7 +48,7 @@ export default function HazQuePase() {
             <div style={{ flex: 1 }}>
               <b>{p.titulo}</b>
               <div className="chico suave">{NOMBRE_CATEGORIA[p.categoria]} · {[p.colonia, p.municipio].filter(Boolean).join(', ')}</div>
-              <div className="chico">{ESTADO[p.estado]} · ✍️ {conteo[p.id] ?? 0} vecinos</div>
+              <div className="chico">{ESTADO[p.estado]} · {conteo[p.id] ?? 0} vecinos</div>
               {dias !== null && <div className="chico" style={{ color: 'var(--bugambilia)', fontWeight: 700 }}>{dias} días sin respuesta</div>}
             </div>
           </Link>

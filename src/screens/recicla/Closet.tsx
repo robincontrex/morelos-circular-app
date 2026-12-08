@@ -53,7 +53,7 @@ export default function Closet({ etapa, hambre, onPremios }: { etapa: Etapa; ham
               </button>
             ) : (
               <button key={p.accesorio} className="prenda bloqueada" onClick={onPremios}>
-                🔒 {p.titulo}
+                {p.titulo}
                 <span className="chico">{p.costo_puntos} puntos</span>
               </button>
             ),

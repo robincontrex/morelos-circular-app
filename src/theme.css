@@ -1,5 +1,15 @@
 /* Morelos Circular · estilo suave y amigable: colores de la campaña (lima y bugambilia) en tonos pastel,
    tarjetas blancas redondas con sombra suave, botones redondos y barra flotante. */
+/* Poppins guardada en la app: funciona sin internet (PWA y APK) */
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("./assets/fonts/poppins-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("./assets/fonts/poppins-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("./assets/fonts/poppins-500-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("./assets/fonts/poppins-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("./assets/fonts/poppins-600-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("./assets/fonts/poppins-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("./assets/fonts/poppins-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("./assets/fonts/poppins-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   --bg: #f6f6f1;
   --superficie: #ffffff;
@@ -18,7 +28,7 @@
   --bugambilia: #d61f69;
   --texto: #1f1a1d;
   --suave: #6d6670;
-  --tenue: #a49ea6;
+  --tenue: #756e78;
   --linea: rgba(31, 26, 29, 0.07);
   --sombra: 0 1px 2px rgba(60, 30, 45, 0.04), 0 8px 24px rgba(60, 30, 45, 0.06);
   --sombra-alta: 0 2px 4px rgba(60, 30, 45, 0.05), 0 14px 34px rgba(60, 30, 45, 0.10);
@@ -145,7 +155,10 @@ h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 26px 0 
 .punto-ico svg { width: 20px; height: 20px; }
 .tenue { color: var(--tenue); }
 .foto { width: 100%; border-radius: 22px; display: block; object-fit: cover; }
-details summary { list-style: none; }
+details summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+details summary > svg { width: 20px; height: 20px; flex: none; color: var(--suave); transition: transform .2s; }
+details[open] summary > svg { transform: rotate(90deg); }
+.tabla-caja { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 details summary::-webkit-details-marker { display: none; }
 
 /* ───── Inicio: saludo, acciones rápidas, anillo de hoy y filas de "Ahora" ───── */
@@ -175,6 +188,7 @@ details summary::-webkit-details-marker { display: none; }
 .hoy { display: flex; align-items: center; gap: 18px; }
 .anillo { flex: none; }
 .anillo circle { fill: none; stroke-linecap: round; }
+.anillo text { font-family: 'Poppins', sans-serif; fill: var(--texto); }
 .hoy-datos { flex: 1; display: grid; gap: 12px; }
 .hoy-dato .k { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--suave); font-weight: 500; }
 .hoy-dato .k i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
@@ -297,4 +311,7 @@ html.sin-animaciones *, html.sin-animaciones *::before, html.sin-animaciones *::
 .muestra.activo { border-color: var(--bugambilia); box-shadow: 0 0 0 2px #fff inset; }
 .interruptor { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
 .interruptor:last-child { border-bottom: 0; }
-.interruptor input { width: 26px; height: 26px; accent-color: var(--bugambilia); flex: none; }
+.interruptor input { appearance: none; -webkit-appearance: none; width: 50px; height: 30px; border-radius: 999px; background: #e4dfe3; position: relative; flex: none; cursor: pointer; transition: background .2s; margin: 0; }
+.interruptor input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(31,26,29,.25); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+.interruptor input:checked { background: var(--bugambilia); }
+.interruptor input:checked::after { transform: translateX(20px); }

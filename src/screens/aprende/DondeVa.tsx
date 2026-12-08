@@ -57,8 +57,8 @@ export default function DondeVa() {
       <Encabezado etiqueta="Aprende" titulo="¿Dónde va" resaltado="esto?" />
 
       <div className="pestanas vidrio">
-        <button className={uaem ? 'activo' : ''} onClick={() => setModoUAEM(true)}>🎓 En la UAEM</button>
-        <button className={!uaem ? 'activo' : ''} onClick={() => setModoUAEM(false)}>🏠 En casa / calle</button>
+        <button className={uaem ? 'activo' : ''} onClick={() => setModoUAEM(true)}>En la UAEM</button>
+        <button className={!uaem ? 'activo' : ''} onClick={() => setModoUAEM(false)}>En casa / calle</button>
       </div>
 
       <div className="vidrio tarjeta">
@@ -75,8 +75,8 @@ export default function DondeVa() {
         )}
         {texto.trim().length > 2 && sugerencias.length === 0 && <p className="suave chico">No lo encontré. Prueba con otra palabra o tómale foto.</p>}
         <div style={{ height: 10 }} />
-        {!camara && usuario && <button className="boton" onClick={() => setCamara(true)}>📸 Tomarle foto</button>}
-        {!camara && !usuario && <Link className="boton secundario" to="/perfil">📸 Para usar la foto, entra con tu cuenta</Link>}
+        {!camara && usuario && <button className="boton" onClick={() => setCamara(true)}>Tomarle foto</button>}
+        {!camara && !usuario && <Link className="boton secundario" to="/perfil">Para usar la foto, entra con tu cuenta</Link>}
       </div>
 
       {camara && <Camara onFoto={conFoto} onCerrar={() => setCamara(false)} texto="Identificar" />}
@@ -106,7 +106,7 @@ export default function DondeVa() {
               {b.porConfirmar && <PorConfirmar texto="Confirma la separación de tu municipio" />}
             </div>
           </div>
-          {resultado.consejo && <p style={{ marginBottom: 0 }}>💡 {resultado.consejo}</p>}
+          {resultado.consejo && <p style={{ marginBottom: 0 }}>{resultado.consejo}</p>}
           <div className="separador" />
           <div className="etiqueta">¿A dónde va después?</div>
           <p className="suave" style={{ marginBottom: 0 }}>{DESTINO[resultado.categoria]}</p>

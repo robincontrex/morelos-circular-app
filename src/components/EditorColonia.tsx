@@ -29,7 +29,7 @@ export default function EditorColonia({ valor, onCambio }: { valor: MiColonia | 
 
   return (
     <div>
-      <button type="button" className="boton" onClick={detectar} disabled={buscando}>{buscando ? 'Buscando tu colonia…' : '📍 Usar mi ubicación'}</button>
+      <button type="button" className="boton" onClick={detectar} disabled={buscando}>{buscando ? 'Buscando tu colonia…' : 'Usar mi ubicación'}</button>
       {aviso && <p className="aviso" role="status" style={{ marginTop: 10 }}>{aviso}</p>}
       <div style={{ height: 12 }} />
       <label className="chico suave" htmlFor="mc-municipio">Municipio</label>

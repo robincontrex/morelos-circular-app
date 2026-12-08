@@ -118,7 +118,7 @@ function Flujo() {
           ))}
         </div>
         <p className="chico suave">Toma la foto ahí mismo: es tu evidencia. La app ubica la colonia, te dice a quién le toca y te deja el mensaje listo. Solo guardamos la zona aproximada, nunca tu dirección.</p>
-        <button className="boton" disabled={!problema} onClick={() => setCamara(true)}>📸 Tomar foto</button>
+        <button className="boton" disabled={!problema} onClick={() => setCamara(true)}>Tomar foto</button>
       </div>
     )
 
@@ -156,14 +156,14 @@ function Flujo() {
             )}
             {cercanos.length > 0 && (
               <div className="chico" style={{ marginTop: 6 }}>
-                ⚠️ Cerca de: {cercanos.slice(0, 3).map((c) => `${NOMBRE_CERCANO[c.tipo]} ${c.nombre} (${c.distancia} m)`).join(', ')}
+                Cerca de: {cercanos.slice(0, 3).map((c) => `${NOMBRE_CERCANO[c.tipo]} ${c.nombre} (${c.distancia} m)`).join(', ')}
               </div>
             )}
             {problema !== 'barranca' && lugar?.colonia && (
               <>
                 <div className="separador" />
-                {sinCamion === true && <p className="aviso" style={{ margin: 0 }}>🚛 Hoy no pasa el camión en esta colonia. Esto es tiradero, no basura esperando al camión.</p>}
-                {sinCamion === false && <p className="chico" style={{ margin: 0 }}>🚛 Hoy sí pasa el camión aquí. Si es basura sacada para el camión, mejor espera unas horas.</p>}
+                {sinCamion === true && <p className="aviso" style={{ margin: 0 }}>Hoy no pasa el camión en esta colonia. Esto es tiradero, no basura esperando al camión.</p>}
+                {sinCamion === false && <p className="chico" style={{ margin: 0 }}>Hoy sí pasa el camión aquí. Si es basura sacada para el camión, mejor espera unas horas.</p>}
                 {sinCamion === null && editarDias === null && <button className="chip" onClick={() => setEditarDias([])}>¿Sabes qué días pasa el camión? Regístralo</button>}
                 {editarDias !== null && (
                   <div>
@@ -186,8 +186,8 @@ function Flujo() {
               <div className="etiqueta">Le toca a</div>
               <b>{ruta.quien}</b>
               <div className="fila envolver" style={{ margin: '10px 0' }}>
-                {ruta.telefono && <a className="boton chico" href={`tel:${sinEspacios(ruta.telefono)}`}>📞 Llamar al {ruta.telefono}</a>}
-                {ruta.correo && <a className="boton chico secundario" href={correoPropaem('Denuncia: basura en barranca', mensaje)}>✉️ Mandar correo</a>}
+                {ruta.telefono && <a className="boton chico" href={`tel:${sinEspacios(ruta.telefono)}`}>Llamar al {ruta.telefono}</a>}
+                {ruta.correo && <a className="boton chico secundario" href={correoPropaem('Denuncia: basura en barranca', mensaje)}>Mandar correo</a>}
               </div>
               {ruta.porConfirmar && ruta.telefono && <PorConfirmar texto="Número por confirmar" />}
               <p className="chico" style={{ marginTop: 6 }}>{ruta.nota}</p>
@@ -195,7 +195,7 @@ function Flujo() {
               <div className="etiqueta">Qué decir</div>
               <p className="chico" style={{ margin: '4px 0 8px' }}>“{mensaje}”</p>
               <div className="fila envolver">
-                <button className="chip" onClick={copiar}>{copiado ? '✓ Copiado' : '📋 Copiar mensaje'}</button>
+                <button className="chip" onClick={copiar}>{copiado ? '✓ Copiado' : 'Copiar mensaje'}</button>
                 <BotonLeer texto={mensaje} etiqueta="Escuchar mensaje" />
               </div>
               <div className="separador" />
