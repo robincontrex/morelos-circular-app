@@ -16,13 +16,16 @@ export default function Premios() {
   const [error, setError] = useState<string | null>(null)
   const [canje, setCanje] = useState<Canje | null>(null)
   const [ocupado, setOcupado] = useState<string | null>(null)
+  const [mios, setMios] = useState<{ id: string; titulo: string; tipo: string; codigo: string | null; creado: string }[]>([])
+  const [v, setV] = useState(0)
 
   useEffect(() => {
     if (!configurado) return
     supabase.from('premios_lista').select('*').order('costo_puntos').then(({ data, error }) => {
       if (error) setError(SIN_CONEXION); else setPremios((data ?? []) as Premio[])
     })
-  }, [])
+    supabase.from('mis_canjes').select('*').order('creado', { ascending: false }).then(({ data }) => setMios(data ?? []))
+  }, [v])
 
   async function canjear(p: Premio) {
     if (!confirm(`¿Cambiar ${p.costo_puntos} puntos por "${p.titulo}"?`)) return
@@ -30,7 +33,7 @@ export default function Premios() {
     const { data, error } = await supabase.rpc('canjear', { p_premio: p.id })
     setOcupado(null)
     if (error) { setError(error.message.includes('fetch') ? SIN_CONEXION : error.message); return }
-    setCanje(data as Canje); recargar(); recargarPerfil()
+    setCanje(data as Canje); recargar(); recargarPerfil(); setV((x) => x + 1)
   }
 
   if (!configurado) return <AvisoConfig />
@@ -63,6 +66,22 @@ export default function Premios() {
           </div>
         ))}
       </div>
+      {mios.length > 0 && (
+        <>
+          <h3>Mis canjes</h3>
+          <div className="vidrio tarjeta">
+            {mios.map((m) => (
+              <div className="lista-item" key={m.id}>
+                <div style={{ flex: 1 }}>
+                  <b>{m.titulo}</b>
+                  <div className="chico suave">{new Date(m.creado).toLocaleDateString('es-MX')}</div>
+                </div>
+                {m.codigo && <span className="chip activo" style={{ letterSpacing: 1 }}>{m.codigo}</span>}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </RequiereCuenta>
   )
 }

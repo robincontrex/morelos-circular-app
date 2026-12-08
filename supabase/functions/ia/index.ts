@@ -1,7 +1,9 @@
+import { createClient } from 'npm:@supabase/supabase-js@2'
 // Supabase Edge Function "ia": guarda la clave de Gemini en el servidor.
 // Acciones: clasificar (qué es y en qué categoría va) y leerFecha (fecha del sello del acuse).
 const CATEGORIAS = ['organico', 'papel', 'valorizable', 'pet', 'no_valorizable', 'especial']
 const MODELO = 'gemini-2.5-flash'
+const LIMITE_DIARIO = 30 // fotos por persona al día, para no agotar la cuota gratuita
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -15,7 +17,8 @@ Responde SOLO JSON: {"objeto": "<nombre corto en español, ej. 'botella de agua'
 Reglas: organico = solo restos de frutas, verduras, hojas o café (sin carne ni grasa); papel = papel y cartón limpios; pet = botellas o vasos de PET transparente;
 valorizable = vidrio, aluminio, latas, tetrapak, plásticos 2 y 4, bolsas limpias; no_valorizable = unicel, servilletas, envolturas metalizadas, comida con grasa, sanitarios;
 especial = pilas, electrónicos, focos, llantas, medicinas, aceite usado, pintura, escombro, muebles.
-Si la foto muestra basura tirada en la calle, usa como objeto el tipo de residuo (ej. "escombro", "bolsas de basura", "llantas").`,
+Si la foto muestra basura tirada en la calle, usa como objeto el tipo de residuo (ej. "escombro", "bolsas de basura", "llantas").
+Si no estás seguro de qué es o de en qué categoría va, responde {"objeto": "<lo que creas que es>", "categoria": null}. Es mejor decir que no sabes que mandar algo al bote equivocado.`,
   leerFecha: `Esta es la foto de un acuse de recibido de un oficio en México. Busca la fecha del sello de recibido.
 Responde SOLO JSON: {"fecha": "YYYY-MM-DD"} o {"fecha": null} si no se lee con claridad.`,
 }
@@ -25,6 +28,15 @@ Deno.serve(async (req) => {
   const json = (b: unknown, s = 200) =>
     new Response(JSON.stringify(b), { status: s, headers: { ...cors, 'Content-Type': 'application/json' } })
   try {
+    // Solo personas con cuenta, y con límite diario
+    const auth = req.headers.get('Authorization') ?? ''
+    const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: auth } } })
+    const { data: u } = await sb.auth.getUser(auth.replace(/^Bearer\s+/i, ''))
+    if (!u?.user) return json({ error: 'necesitas_cuenta' }, 401)
+    const { data: usos, error: eUso } = await sb.rpc('contar_ia')
+    if (eUso) return json({ error: 'error_interno' }, 500)
+    if (typeof usos === 'number' && usos > LIMITE_DIARIO) return json({ error: 'limite_diario' }, 429)
+
     const { accion, imagen_base64 } = await req.json()
     const prompt = PROMPTS[accion]
     if (!prompt || typeof imagen_base64 !== 'string' || imagen_base64.length > 6_000_000) {
@@ -45,8 +57,9 @@ Deno.serve(async (req) => {
     const texto = datos?.candidates?.[0]?.content?.parts?.[0]?.text ?? '{}'
     const salida = JSON.parse(texto)
     if (accion === 'clasificar') {
-      if (!CATEGORIAS.includes(salida.categoria)) salida.categoria = 'no_valorizable'
-      return json({ objeto: String(salida.objeto ?? ''), categoria: salida.categoria })
+      // Categoría inválida o dudosa → null: la app dice "No lo reconocí, búscalo escribiendo"
+      const categoria = CATEGORIAS.includes(salida.categoria) ? salida.categoria : null
+      return json({ objeto: String(salida.objeto ?? ''), categoria })
     }
     const f = typeof salida.fecha === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(salida.fecha) ? salida.fecha : null
     return json({ fecha: f })

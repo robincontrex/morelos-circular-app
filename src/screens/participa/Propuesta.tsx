@@ -8,13 +8,13 @@ import { useSesion } from '../../lib/auth'
 import { lugaresCercanos, type Cercano } from '../../lib/geo-api'
 import { configurado, iaLeerFecha, SIN_CONEXION, subirFoto, supabase, urlFoto } from '../../lib/supabase'
 import { resumenEvidencia } from '../../logic/evidencia'
-import { MENSAJE_UBICACION, obtenerUbicacion, puedeFirmar, RADIO_ZONA_M } from '../../logic/geo'
+import { MENSAJE_UBICACION, obtenerUbicacion, puedeFirmar, RADIO_ZONA_M, redondear } from '../../logic/geo'
 import { CONSEJO_PASO, diasSinRespuesta, siguientePaso } from '../../logic/peticion'
 import { ESTADO } from './HazQuePase'
 import { generarOficio } from './Oficio'
 
 type Detalle = {
-  id: string; autor: string; titulo: string; descripcion: string; categoria: CategoriaPropuesta; estado: string
+  id: string; soy_autor: boolean; titulo: string; descripcion: string; categoria: CategoriaPropuesta; estado: string
   lat: number; lng: number; municipio: string | null; colonia: string | null; foto_path: string | null
   fecha_entrega: string | null; respuesta: string | null; autoridad: string | null
 }
@@ -38,7 +38,8 @@ export default function Propuesta() {
   const [cercanos, setCercanos] = useState<Cercano[]>([])
   const [yaFirme, setYaFirme] = useState(false)
   const [jornadas, setJornadas] = useState<Jornada[]>([])
-  const [asist, setAsist] = useState<{ jornada: string; usuario: string }[]>([])
+  const [conteoAsist, setConteoAsist] = useState<Record<string, number>>({})
+  const [misJornadas, setMisJornadas] = useState<string[]>([])
   const [version, setVersion] = useState(0)
   const [aviso, setAviso] = useState<string | null>(null)
   const [camara, setCamara] = useState<null | 'evidencia' | 'acuse'>(null)
@@ -46,15 +47,16 @@ export default function Propuesta() {
 
   useEffect(() => {
     if (!configurado || !id) return
-    supabase.from('propuestas').select('*').eq('id', id).maybeSingle().then(({ data, error }) => {
+    supabase.from('propuestas_publicas').select('*').eq('id', id).maybeSingle().then(({ data, error }) => {
       if (error) setAviso(SIN_CONEXION)
       else if (!data) setNoExiste(true)
       else setP(data as Detalle)
     })
     supabase.from('conteo_firmas').select('total').eq('propuesta', id).maybeSingle().then(({ data }) => setTotal(data?.total ?? 0))
-    supabase.from('bitacora').select('id,foto_path,creado').eq('propuesta', id).order('creado', { ascending: false }).then(({ data }) => setRegistros((data ?? []) as Registro[]))
+    supabase.from('bitacora_publica').select('id,foto_path,creado').eq('propuesta', id).order('creado', { ascending: false }).then(({ data }) => setRegistros((data ?? []) as Registro[]))
     supabase.from('jornadas').select('id,titulo,fecha,lugar').eq('propuesta', id).order('fecha').then(({ data }) => setJornadas((data ?? []) as Jornada[]))
-    supabase.from('asistentes').select('jornada,usuario').then(({ data }) => setAsist(data ?? []))
+    supabase.from('conteo_asistentes').select('jornada,total').then(({ data }) => setConteoAsist(Object.fromEntries((data ?? []).map((c: { jornada: string; total: number }) => [c.jornada, c.total]))))
+    if (usuario) supabase.from('asistentes').select('jornada').eq('usuario', usuario.id).then(({ data }) => setMisJornadas((data ?? []).map((a: { jornada: string }) => a.jornada)))
     if (usuario) supabase.from('firmas').select('id').eq('propuesta', id).eq('usuario', usuario.id).maybeSingle().then(({ data }) => setYaFirme(!!data))
   }, [id, usuario, version])
 
@@ -64,7 +66,7 @@ export default function Propuesta() {
   if (noExiste) return <main className="pantalla"><p>Esta propuesta no existe o aún no se publica.</p><Link className="boton" to="/participa">Volver</Link></main>
   if (!p) return <main className="pantalla">{aviso ? <p className="aviso">{aviso}</p> : <Cargando />}</main>
 
-  const soyAutor = usuario?.id === p.autor
+  const soyAutor = !!usuario && p.soy_autor
   const guia = guiaPara(p.categoria)
   const resumen = resumenEvidencia(registros, cercanos)
   const dias = p.estado === 'entregada' ? diasSinRespuesta(p.fecha_entrega, new Date()) : null
@@ -77,9 +79,9 @@ export default function Propuesta() {
     if (!u.ok) { setAviso(MENSAJE_UBICACION[u.motivo]); return }
     try {
       const foto_path = await subirFoto(usuario.id, 'bitacora', b)
-      const { error } = await supabase.from('bitacora').insert({ propuesta: p.id, foto_path, lat: u.coord.lat, lng: u.coord.lng })
+      const { error } = await supabase.from('bitacora').insert({ propuesta: p.id, foto_path, ...redondear(u.coord) })
       if (error) throw error
-      recargar()
+      setAviso('Foto enviada. Aparece en la bitácora cuando el equipo la revise.')
     } catch { setAviso(SIN_CONEXION) }
   }
 
@@ -153,7 +155,7 @@ export default function Propuesta() {
 
       {soyAutor && abierta && <Autor p={p} total={total} resumen={resumen} onAcuse={() => setCamara('acuse')} />}
 
-      <Jornadas p={p} jornadas={jornadas} asist={asist} soyAutor={soyAutor} onCambio={recargar} />
+      <Jornadas p={p} jornadas={jornadas} conteo={conteoAsist} mias={misJornadas} soyAutor={soyAutor} onCambio={recargar} />
     </main>
   )
 }
@@ -194,7 +196,11 @@ function Firmar({ propuesta, onListo }: { propuesta: Detalle; onListo: () => voi
       })
       if (error) throw error
       onListo()
-    } catch { setAviso(SIN_CONEXION); setEnviando(false) }
+    } catch (e) {
+      const m = String((e as { message?: string })?.message ?? '')
+      setAviso(m.includes('duplicate') || m.includes('unique') ? 'Ya habías firmado esta propuesta.' : m.includes('row-level') ? 'Esta propuesta ya no recibe firmas.' : SIN_CONEXION)
+      setEnviando(false)
+    }
   }
 
   if (!abierto) return (<>{aviso && <p className="aviso">{aviso}</p>}<button className="boton" onClick={empezar}>✍️ Firmar</button></>)
@@ -223,11 +229,13 @@ function Autor({ p, total, resumen, onAcuse }: { p: Detalle; total: number; resu
   async function oficio() {
     if (!contacto.trim() || !nombreEntrega.trim()) { setAviso('Escribe quién entrega y un correo o teléfono de contacto (no tu domicilio).'); return }
     setAviso('Armando el oficio…')
+    try {
     const { data } = await supabase.from('firmas').select('nombre_completo,firma_path').eq('propuesta', p.id).eq('mostrar_nombre', true)
     const firmas = await Promise.all((data ?? []).map(async (f) => ({ nombre: f.nombre_completo as string, firma_png: await aDataUrl(urlFoto(f.firma_path)) })))
     const blob = generarOficio(p, firmas, total, resumen, { reservaIdentidad: reserva, contacto: contacto.trim(), nombreEntrega: nombreEntrega.trim() })
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'oficio-morelos-circular.pdf'; a.click()
     setAviso('Oficio descargado. Imprímelo con dos copias.')
+    } catch { setAviso('No se pudo armar el oficio. Revisa tu conexión e intenta de nuevo.') }
   }
 
   return (
@@ -264,6 +272,7 @@ function Acuse({ p, onListo, onCerrar }: { p: Detalle; onListo: () => void; onCe
   async function guardar() {
     if (!foto || !usuario) return
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) { setAviso('Pon la fecha del sello.'); return }
+    if (fecha > new Date().toISOString().slice(0, 10)) { setAviso('La fecha del sello no puede ser futura. Revísala.'); return }
     try {
       const acuse_path = await subirFoto(usuario.id, 'acuses', foto)
       const { error } = await supabase.from('propuestas').update({ estado: 'entregada', fecha_entrega: fecha, acuse_path, autoridad }).eq('id', p.id)
@@ -293,7 +302,7 @@ function Acuse({ p, onListo, onCerrar }: { p: Detalle; onListo: () => void; onCe
   )
 }
 
-function Jornadas({ p, jornadas, asist, soyAutor, onCambio }: { p: Detalle; jornadas: Jornada[]; asist: { jornada: string; usuario: string }[]; soyAutor: boolean; onCambio: () => void }) {
+function Jornadas({ p, jornadas, conteo, mias, soyAutor, onCambio }: { p: Detalle; jornadas: Jornada[]; conteo: Record<string, number>; mias: string[]; soyAutor: boolean; onCambio: () => void }) {
   const { usuario, perfil } = useSesion()
   const [nueva, setNueva] = useState(false)
   const [titulo, setTitulo] = useState('Jornada de limpieza')
@@ -303,13 +312,14 @@ function Jornadas({ p, jornadas, asist, soyAutor, onCambio }: { p: Detalle; jorn
 
   async function voy(j: Jornada, ya: boolean) {
     if (!usuario) return
-    if (ya) await supabase.from('asistentes').delete().eq('jornada', j.id).eq('usuario', usuario.id)
-    else await supabase.from('asistentes').insert({ jornada: j.id })
-    onCambio()
+    const { error } = ya ? await supabase.from('asistentes').delete().eq('jornada', j.id).eq('usuario', usuario.id)
+      : await supabase.from('asistentes').insert({ jornada: j.id })
+    if (error) alert(SIN_CONEXION); else onCambio()
   }
   async function crear() {
     if (!fecha) return
-    await supabase.from('jornadas').insert({ propuesta: p.id, titulo, fecha: new Date(fecha).toISOString(), lugar: lugar || null })
+    const { error } = await supabase.from('jornadas').insert({ propuesta: p.id, titulo, fecha: new Date(fecha).toISOString(), lugar: lugar || null })
+    if (error) { alert(SIN_CONEXION); return }
     setNueva(false); onCambio()
   }
 
@@ -319,8 +329,8 @@ function Jornadas({ p, jornadas, asist, soyAutor, onCambio }: { p: Detalle; jorn
       <div className="etiqueta">Plan de acción</div>
       <h3 style={{ margin: '6px 0' }}>Jornadas de limpieza</h3>
       {jornadas.map((j) => {
-        const n = asist.filter((a) => a.jornada === j.id).length
-        const ya = !!usuario && asist.some((a) => a.jornada === j.id && a.usuario === usuario.id)
+        const n = conteo[j.id] ?? 0
+        const ya = mias.includes(j.id)
         return (
           <div className="lista-item" key={j.id}>
             <div style={{ flex: 1 }}>

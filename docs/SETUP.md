@@ -35,7 +35,7 @@ Son unos 20 minutos. Solo se hace una vez.
 5. En **Edge Functions** da clic en **Deploy a new function → Via Editor**.
 6. Ponle de nombre `ia`, borra el código de ejemplo y pega el contenido de `supabase/functions/ia/index.ts`.
 7. Da clic en **Deploy**.
-8. En la configuración de la función, desactiva **Verify JWT**. Así la gente puede usar "¿Dónde va esto?" sin cuenta.
+8. En la configuración de la función deja **Verify JWT** activado. La función además revisa que la persona tenga cuenta y le pone un límite de 30 fotos al día, para que nadie gaste la cuota gratis de Gemini.
 
 ## 5. Conectar la app con Supabase
 1. En Supabase ve a **Project Settings → API**. Copia el **Project URL** y la **anon public key**.

@@ -7,7 +7,7 @@ import { diasSinRespuesta } from '../../logic/peticion'
 
 export type FilaPropuesta = {
   id: string; titulo: string; categoria: CategoriaPropuesta; estado: string; colonia: string | null; municipio: string | null
-  foto_path: string | null; fecha_entrega: string | null; autor: string
+  foto_path: string | null; fecha_entrega: string | null
 }
 
 export const ESTADO: Record<string, string> = {
@@ -22,7 +22,7 @@ export default function HazQuePase() {
 
   useEffect(() => {
     if (!configurado) return
-    supabase.from('propuestas').select('id,titulo,categoria,estado,colonia,municipio,foto_path,fecha_entrega,autor')
+    supabase.from('propuestas_publicas').select('id,titulo,categoria,estado,colonia,municipio,foto_path,fecha_entrega')
       .neq('estado', 'descartada').order('creado', { ascending: false }).limit(50)
       .then(({ data, error }) => { if (error) setError(SIN_CONEXION); else setLista((data ?? []) as FilaPropuesta[]) })
     supabase.from('conteo_firmas').select('*').then(({ data }) =>

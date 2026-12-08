@@ -17,7 +17,7 @@ test('sin cámara da motivo sin_camara', async () => {
   expect(await pedirCamara()).toEqual({ ok: false, motivo: 'sin_camara' })
 })
 
-test('sin mediaDevices da sin_camara', async () => {
+test('sin mediaDevices (navegador dentro de otra app) da navegador', async () => {
   Object.defineProperty(navigator, 'mediaDevices', { value: undefined, configurable: true })
-  expect(await pedirCamara()).toEqual({ ok: false, motivo: 'sin_camara' })
+  expect(await pedirCamara()).toEqual({ ok: false, motivo: 'navegador' })
 })

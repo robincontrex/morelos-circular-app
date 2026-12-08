@@ -45,3 +45,8 @@ describe('clasificarConRespaldo', () => {
     expect(r.categoria).toBe('papel')
   })
 })
+
+test('la IA no está segura (categoria null): no inventa bote', async () => {
+  const r = await clasificarConRespaldo(new Blob(), { uaem: true }, async () => ({ objeto: 'cosa rara xyz', categoria: null as never }))
+  expect(r.fuente).toBe('ninguna')
+})

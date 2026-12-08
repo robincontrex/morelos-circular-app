@@ -1,8 +1,9 @@
-export type MotivoCamara = 'permiso' | 'sin_camara' | 'otro'
+export type MotivoCamara = 'permiso' | 'sin_camara' | 'navegador' | 'otro'
 export type RespuestaCamara = { ok: true; stream: MediaStream } | { ok: false; motivo: MotivoCamara }
 
 export async function pedirCamara(): Promise<RespuestaCamara> {
-  if (!navigator.mediaDevices?.getUserMedia) return { ok: false, motivo: 'sin_camara' }
+  // Instagram, Facebook y otros navegadores internos no dan acceso a la cámara
+  if (!navigator.mediaDevices?.getUserMedia) return { ok: false, motivo: 'navegador' }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 1280 } },
@@ -20,6 +21,7 @@ export async function pedirCamara(): Promise<RespuestaCamara> {
 export const MENSAJE_CAMARA: Record<MotivoCamara, string> = {
   permiso: 'Necesitamos permiso para usar la cámara. Actívalo en los ajustes del navegador o de la app y vuelve a intentar.',
   sin_camara: 'No encontramos una cámara disponible en este dispositivo.',
+  navegador: 'Este navegador no deja usar la cámara. Abre la página en Chrome o Safari (menú ⋯ → Abrir en el navegador) o instala la app.',
   otro: 'No se pudo abrir la cámara. Cierra otras apps que la usen e intenta de nuevo.',
 }
 

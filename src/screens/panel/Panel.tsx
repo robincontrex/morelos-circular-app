@@ -12,19 +12,23 @@ type Pestana = 'moderar' | 'entrega' | 'responder' | 'contenido'
 
 export default function Panel() {
   const { perfil, cargando } = useSesion()
-  const [p, setP] = useState<Pestana>('moderar')
+  const { perfil: pf } = useSesion()
+  const [p, setP] = useState<Pestana>(pf?.rol === 'equipo' ? 'moderar' : 'responder')
   if (!configurado) return <main className="pantalla"><AvisoConfig /></main>
   if (cargando) return <main className="pantalla"><Cargando /></main>
   if (!esStaff(perfil)) return (
     <main className="pantalla"><p>Esta sección es solo para el equipo y las instituciones aliadas.</p><Link className="boton" to="/inicio">Volver</Link></main>
   )
   const equipo = perfil?.rol === 'equipo'
-  const pestanas: [Pestana, string][] = [['moderar', 'Moderar'], ['responder', 'Responder'], ...(equipo ? [['entrega', 'Entregas'], ['contenido', 'Contenido']] as [Pestana, string][] : [])]
+  // La institución solo registra respuestas: no ve quién reporta ni quién firma.
+  const pestanas: [Pestana, string][] = equipo
+    ? [['moderar', 'Moderar'], ['responder', 'Responder'], ['entrega', 'Entregas'], ['contenido', 'Contenido']]
+    : [['responder', 'Responder']]
   return (
     <main className="pantalla">
       <Encabezado etiqueta="Panel" titulo={equipo ? 'Equipo' : 'Institución'} resaltado="Morelos Circular" />
       <div className="pestanas vidrio">{pestanas.map(([id, t]) => <button key={id} className={p === id ? 'activo' : ''} onClick={() => setP(id)}>{t}</button>)}</div>
-      {p === 'moderar' && <Moderar />}
+      {p === 'moderar' && equipo && <Moderar />}
       {p === 'responder' && <Responder />}
       {p === 'entrega' && equipo && <Entrega />}
       {p === 'contenido' && equipo && <Contenido />}
@@ -38,12 +42,14 @@ type Prop = { id: string; titulo: string; descripcion: string; foto_path: string
 function Moderar() {
   const [reps, setReps] = useState<Rep[] | null>(null)
   const [props, setProps] = useState<Prop[] | null>(null)
+  const [fotos, setFotos] = useState<{ id: string; foto_path: string; creado: string }[] | null>(null)
   const [v, setV] = useState(0)
   useEffect(() => {
     supabase.from('reportes').select('*').eq('estado', 'pendiente').order('creado').then(({ data }) => setReps((data ?? []) as Rep[]))
-    supabase.from('propuestas').select('*').eq('estado', 'pendiente').order('creado').then(({ data }) => setProps((data ?? []) as Prop[]))
+    supabase.from('propuestas').select('id,titulo,descripcion,foto_path,colonia,municipio,creado,estado,respuesta').eq('estado', 'pendiente').order('creado').then(({ data }) => setProps((data ?? []) as Prop[]))
+    supabase.from('bitacora').select('id,foto_path,creado').eq('estado', 'pendiente').order('creado').then(({ data }) => setFotos(data ?? []))
   }, [v])
-  const cambiar = async (tabla: 'reportes' | 'propuestas', id: string, estado: string) => {
+  const cambiar = async (tabla: 'reportes' | 'propuestas' | 'bitacora', id: string, estado: string) => {
     const { error } = await supabase.from(tabla).update({ estado }).eq('id', id)
     if (error) alert(error.message); else setV(v + 1)
   }
@@ -62,6 +68,18 @@ function Moderar() {
           </div>
         </div>
       ))}
+      <h3>Fotos de evidencia ({fotos?.length ?? '…'})</h3>
+      <div className="rejilla2">
+        {fotos?.map((f) => (
+          <div className="vidrio tarjeta" key={f.id} style={{ padding: 10 }}>
+            <img className="foto" src={urlFoto(f.foto_path)} alt="" style={{ height: 120 }} />
+            <div className="fila" style={{ marginTop: 6 }}>
+              <button className="boton chico peligro" onClick={() => cambiar('bitacora', f.id, 'rechazado')}>✕</button>
+              <button className="boton chico" onClick={() => cambiar('bitacora', f.id, 'publicado')}>Publicar</button>
+            </div>
+          </div>
+        ))}
+      </div>
       <h3>Reportes ({reps?.length ?? '…'})</h3>
       {reps?.map((x) => (
         <div className="vidrio tarjeta" key={x.id} style={{ marginBottom: 10 }}>
@@ -83,8 +101,8 @@ function Responder() {
   const [props, setProps] = useState<Prop[]>([])
   const [v, setV] = useState(0)
   useEffect(() => {
-    supabase.from('reportes').select('*').eq('estado', 'publicado').order('creado').then(({ data }) => setReps((data ?? []) as Rep[]))
-    supabase.from('propuestas').select('*').in('estado', ['abierta', 'entregada']).order('creado').then(({ data }) => setProps((data ?? []) as Prop[]))
+    supabase.from('reportes_publicos').select('*').eq('estado', 'publicado').order('creado').then(({ data }) => setReps((data ?? []) as Rep[]))
+    supabase.from('propuestas').select('id,titulo,descripcion,foto_path,colonia,municipio,creado,estado,respuesta').in('estado', ['abierta', 'entregada']).order('creado').then(({ data }) => setProps((data ?? []) as Prop[]))
   }, [v])
   return (
     <div>

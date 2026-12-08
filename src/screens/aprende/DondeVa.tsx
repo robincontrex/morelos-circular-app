@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useEffect, useMemo, useState } from 'react'
 import Camara from '../../components/Camara'
 import { Encabezado, PorConfirmar } from '../../components/Comunes'
@@ -12,7 +13,7 @@ import { CONSEJOS } from '../../logic/mascota'
 type Resultado = { titulo: string; categoria: Categoria; consejo?: string; fuente: 'catalogo' | 'ia' }
 
 export default function DondeVa() {
-  const { perfil } = useSesion()
+  const { perfil, usuario } = useSesion()
   const [texto, setTexto] = useState('')
   const [camara, setCamara] = useState(false)
   const [foto, setFoto] = useState<string | null>(null)
@@ -73,7 +74,8 @@ export default function DondeVa() {
         )}
         {texto.trim().length > 2 && sugerencias.length === 0 && <p className="suave chico">No lo encontré. Prueba con otra palabra o tómale foto.</p>}
         <div style={{ height: 10 }} />
-        {!camara && <button className="boton" onClick={() => setCamara(true)}>📸 Tomarle foto</button>}
+        {!camara && usuario && <button className="boton" onClick={() => setCamara(true)}>📸 Tomarle foto</button>}
+        {!camara && !usuario && <Link className="boton secundario" to="/perfil">📸 Para usar la foto, entra con tu cuenta</Link>}
       </div>
 
       {camara && <Camara onFoto={conFoto} onCerrar={() => setCamara(false)} texto="Identificar" />}
