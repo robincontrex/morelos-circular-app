@@ -12,6 +12,8 @@ create table if not exists public.perfiles (
   accesorios text[] not null default '{}',
   creado timestamptz not null default now()
 );
+-- Lo que Bugui trae puesto (siempre dentro de accesorios)
+alter table public.perfiles add column if not exists puesto text[] not null default '{}';
 
 create or replace function public.es_staff() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -61,12 +63,39 @@ begin
       new.accesorios := old.accesorios;
     end if;
   end if;
+  -- Solo se puede poner lo que se tiene
+  new.puesto := coalesce(array(select a from unnest(new.puesto) a where a = any(new.accesorios)), '{}');
   return new;
 end $$;
 drop trigger if exists cuidar_perfil on perfiles;
 create trigger cuidar_perfil before update on perfiles for each row execute function public.cuidar_perfil();
 drop policy if exists perfil_equipo on perfiles;
 create policy perfil_equipo on perfiles for update using (es_equipo());
+
+-- ───────────── Comidas de Bugui ─────────────
+-- Cada vez que alguien separa bien en el juego, Bugui come. No da puntos.
+create table if not exists public.comidas (
+  id bigserial primary key,
+  usuario uuid not null default auth.uid() references perfiles(id) on delete cascade,
+  creado timestamptz not null default now(),
+  motivo text not null default 'juego' check (motivo in ('juego'))
+);
+alter table comidas enable row level security;
+drop policy if exists comidas_ver on comidas;
+create policy comidas_ver on comidas for select using (usuario = auth.uid());
+revoke insert, update, delete on comidas from anon, authenticated;
+
+create or replace function public.dar_de_comer() returns int
+language plpgsql security definer set search_path = public as $$
+declare hoy int;
+begin
+  if auth.uid() is null then raise exception 'Necesitas una cuenta'; end if;
+  perform pg_advisory_xact_lock(hashtext('comer' || auth.uid()::text));
+  select count(*) into hoy from comidas where usuario = auth.uid() and creado >= date_trunc('day', now());
+  if hoy >= 5 then raise exception 'Bugui ya comió mucho hoy'; end if;
+  insert into comidas (usuario) values (auth.uid());
+  return 4 - hoy;
+end $$;
 
 -- ───────────── Puntos de acopio ─────────────
 create table if not exists public.puntos_acopio (
@@ -385,7 +414,8 @@ begin
   insert into canjes (usuario, premio, costo) values (auth.uid(), pr.id, pr.costo_puntos);
   if pr.tipo = 'accesorio' and pr.accesorio is not null then
     perform set_config('mc.canje', '1', true);
-    update perfiles set accesorios = array(select distinct unnest(accesorios || pr.accesorio)) where id = auth.uid();
+    update perfiles set accesorios = array(select distinct unnest(accesorios || pr.accesorio)),
+      puesto = array(select distinct unnest(puesto || pr.accesorio)) where id = auth.uid();
   end if;
   return jsonb_build_object('titulo', pr.titulo, 'codigo', pr.codigo, 'tipo', pr.tipo);
 end $$;
@@ -408,7 +438,8 @@ create or replace view public.mis_totales as
         select creado from entregas where usuario = auth.uid()
         union all select creado from reportes where usuario = auth.uid()
         union all select creado from firmas where usuario = auth.uid()
-        union all select creado from bitacora where usuario = auth.uid()) t) as ultima_actividad;
+        union all select creado from bitacora where usuario = auth.uid()
+        union all select creado from comidas where usuario = auth.uid()) t) as ultima_actividad;
 
 create or replace view public.tablero as
   with m as (
@@ -459,4 +490,4 @@ end $$;
 -- Las vistas públicas leen con los permisos del dueño (agregados sin datos personales)
 grant select on public.reportes_publicos, public.conteo_firmas, public.tablero, public.kilos_totales,
   public.bitacora_publica, public.premios_lista, public.mis_totales, public.propuestas_publicas, public.mis_canjes, public.conteo_asistentes to anon, authenticated;
-grant execute on function public.canjear(uuid), public.mis_puntos(), public.contar_ia() to authenticated;
+grant execute on function public.canjear(uuid), public.mis_puntos(), public.contar_ia(), public.dar_de_comer() to authenticated;

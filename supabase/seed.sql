@@ -17,7 +17,10 @@ insert into premios (titulo, descripcion, costo_puntos, tipo, accesorio) values
   ('Gorrito de bugambilia', 'Un gorrito de flores para tu guardián.', 50, 'accesorio', 'gorro'),
   ('Lentes de sol', 'Tu guardián se ve más cool.', 80, 'accesorio', 'lentes'),
   ('Bufanda verde', 'Para las mañanas frías de Cuernavaca.', 120, 'accesorio', 'bufanda'),
-  ('Capa de guardián', 'Para quien ya protege su barranca.', 250, 'accesorio', 'capa');
+  ('Capa de guardián', 'Para quien ya protege su barranca.', 250, 'accesorio', 'capa'),
+  ('Paliacate', 'Un paliacate verde bosque.', 60, 'accesorio', 'paliacate'),
+  ('Sombrero de paja', 'Para los días de sol en Cuernavaca.', 100, 'accesorio', 'sombrero'),
+  ('Mochila de reciclaje', 'Para cargar las botellas al acopio.', 150, 'accesorio', 'mochila');
 
 insert into premios (titulo, descripcion, costo_puntos, tipo) values
   ('Constancia de participación Morelos Circular', 'El equipo te entrega una constancia por tu participación ciudadana. Muéstrala en el panel del equipo.', 400, 'constancia');

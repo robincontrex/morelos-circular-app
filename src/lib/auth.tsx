@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import type { User } from '@supabase/supabase-js'
 import { configurado, supabase } from './supabase'
 
-export type Perfil = { id: string; nombre: string | null; es_uaem: boolean; rol: 'usuario' | 'equipo' | 'institucion'; accesorios: string[] }
+export type Perfil = { id: string; nombre: string | null; es_uaem: boolean; rol: 'usuario' | 'equipo' | 'institucion'; accesorios: string[]; puesto: string[] }
 
 type Sesion = { usuario: User | null; perfil: Perfil | null; cargando: boolean; recargarPerfil: () => Promise<void> }
 
