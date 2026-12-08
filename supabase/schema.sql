@@ -118,7 +118,7 @@ create table if not exists public.reportes (
 alter table reportes enable row level security;
 drop policy if exists reportes_ver on reportes;
 create policy reportes_ver on reportes for select
-  using (estado in ('publicado','atendido') or usuario = auth.uid() or es_staff());
+  using (usuario = auth.uid() or es_staff()); -- el público usa reportes_publicos (sin usuario, coordenadas redondeadas)
 drop policy if exists reportes_crear on reportes;
 create policy reportes_crear on reportes for insert
   with check (usuario = auth.uid() and estado = 'pendiente');
@@ -299,7 +299,8 @@ create table if not exists public.premios (
 );
 alter table premios enable row level security;
 drop policy if exists premios_ver on premios;
-create policy premios_ver on premios for select using (vigente or es_equipo());
+-- La tabla guarda los códigos: el público ve premios_lista (sin código); los códigos solo salen al canjear.
+create policy premios_ver on premios for select using (es_equipo());
 drop policy if exists premios_equipo on premios;
 create policy premios_equipo on premios for all using (es_equipo()) with check (es_equipo());
 

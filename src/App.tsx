@@ -9,15 +9,7 @@ import Participa from './screens/participa/Participa'
 import NuevaPropuesta from './screens/participa/NuevaPropuesta'
 import Propuesta from './screens/participa/Propuesta'
 import Tablero from './screens/vigila/Tablero'
-
-function Proximamente({ titulo }: { titulo: string }) {
-  return (
-    <main className="pantalla">
-      <h1 className="titulo">{titulo}</h1>
-      <p className="subtitulo">En construcción.</p>
-    </main>
-  )
-}
+import Panel from './screens/panel/Panel'
 
 export default function App() {
   return (
@@ -33,7 +25,7 @@ export default function App() {
         <Route path="/participa/propuesta/:id" element={<Propuesta />} />
         <Route path="/vigila" element={<Tablero />} />
         <Route path="/perfil" element={<Perfil />} />
-        <Route path="/panel" element={<Proximamente titulo="Panel" />} />
+        <Route path="/panel" element={<Panel />} />
         <Route path="*" element={<Navigate to="/inicio" replace />} />
       </Routes>
       <NavInferior />
