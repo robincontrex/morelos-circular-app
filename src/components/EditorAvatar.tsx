@@ -42,8 +42,8 @@ export default function EditorAvatar({ avatar, onCambio }: { avatar: TAvatar; on
       <fieldset>
         <legend>Accesorios</legend>
         <div className="fila envolver">
-          <button type="button" className={'chip' + (avatar.lentes ? ' activo' : '')} aria-pressed={avatar.lentes} onClick={() => cambia({ lentes: !avatar.lentes })}>👓 Lentes</button>
-          <button type="button" className={'chip' + (avatar.auditivo ? ' activo' : '')} aria-pressed={avatar.auditivo} onClick={() => cambia({ auditivo: !avatar.auditivo })}>🦻 Aparato auditivo</button>
+          <button type="button" className={'chip' + (avatar.lentes ? ' activo' : '')} aria-pressed={avatar.lentes} onClick={() => cambia({ lentes: !avatar.lentes })}>Lentes</button>
+          <button type="button" className={'chip' + (avatar.auditivo ? ' activo' : '')} aria-pressed={avatar.auditivo} onClick={() => cambia({ auditivo: !avatar.auditivo })}>Aparato auditivo</button>
         </div>
       </fieldset>
 

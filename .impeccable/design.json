@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T00:00:00Z",
+  "title": "Design System: Morelos Circular",
+  "extensions": {
+    "colorMeta": {
+      "bugambilia": { "role": "primary", "displayName": "Bugambilia", "canonical": "#d61f69", "tonalRamp": ["#3d0a1f", "#6b1238", "#9c1a51", "#d61f69", "#e8568f", "#f290b6", "#f9c3d8", "#fde4ee"] },
+      "lima": { "role": "secondary", "displayName": "Lima de campaña", "canonical": "#a8d04a", "tonalRamp": ["#1f2c08", "#3f5a10", "#618a1c", "#86b02e", "#a8d04a", "#c4e07f", "#dcecb0", "#f1f8e0"] },
+      "lima-suave": { "role": "secondary", "displayName": "Lima suave", "canonical": "#e7f3cb" },
+      "lima-tinta": { "role": "secondary", "displayName": "Tinta lima", "canonical": "#3f5a10" },
+      "rosa": { "role": "tertiary", "displayName": "Rosa bugambilia", "canonical": "#fde4ee" },
+      "rosa-tinta": { "role": "tertiary", "displayName": "Tinta rosa", "canonical": "#8f1446" },
+      "menta": { "role": "tertiary", "displayName": "Menta", "canonical": "#e2f1e4", "tonalRamp": ["#0f2616", "#1f4a2a", "#356b42", "#548e60", "#7fb087", "#acd0b1", "#cfe5d2", "#e2f1e4"] },
+      "menta-tinta": { "role": "tertiary", "displayName": "Tinta menta", "canonical": "#1f4a2a" },
+      "lavanda": { "role": "tertiary", "displayName": "Lavanda", "canonical": "#ece6f8", "tonalRamp": ["#251d38", "#4d3f6e", "#6c5b96", "#8d7cb8", "#ae9fd3", "#cbc0e6", "#ddd5f0", "#ece6f8"] },
+      "lavanda-tinta": { "role": "tertiary", "displayName": "Tinta lavanda", "canonical": "#4d3f6e" },
+      "crema": { "role": "tertiary", "displayName": "Crema", "canonical": "#fdecd9", "tonalRamp": ["#3a2208", "#6e4310", "#9a6421", "#c48a3f", "#e0b078", "#f1cfa6", "#f8e0c4", "#fdecd9"] },
+      "crema-tinta": { "role": "tertiary", "displayName": "Tinta crema", "canonical": "#6e4310" },
+      "fondo": { "role": "neutral", "displayName": "Blanco entibiado", "canonical": "#f6f6f1" },
+      "superficie": { "role": "neutral", "displayName": "Superficie blanca", "canonical": "#ffffff" },
+      "texto": { "role": "neutral", "displayName": "Tinta ciruela", "canonical": "#1f1a1d", "tonalRamp": ["#1f1a1d", "#3a3337", "#564e53", "#6d6670", "#8a838c", "#a9a3ab", "#cdc8cc", "#ece9eb"] },
+      "suave": { "role": "neutral", "displayName": "Gris ciruela", "canonical": "#6d6670" },
+      "tenue": { "role": "neutral", "displayName": "Gris tenue", "canonical": "#756e78" },
+      "linea": { "role": "neutral", "displayName": "Línea", "canonical": "rgba(31, 26, 29, 0.07)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Solo el ¡Hola, Nombre! del saludo en Inicio." },
+      "headline": { "displayName": "Headline", "purpose": "Título de cada pantalla; su palabra clave en bugambilia." },
+      "title": { "displayName": "Title", "purpose": "Encabezados de sección y de tarjeta." },
+      "number": { "displayName": "Number", "purpose": "Cifras de avance; 22px en Hoy, 30px en datos de rejilla." },
+      "body": { "displayName": "Body", "purpose": "Botones 15px, subtítulos y avisos 14px, campos 16px." },
+      "label": { "displayName": "Label", "purpose": "Chips, pestañas, etiquetas de acción y de la barra." }
+    },
+    "shadows": [
+      { "name": "sombra", "value": "0 1px 2px rgba(60, 30, 45, 0.04), 0 8px 24px rgba(60, 30, 45, 0.06)", "purpose": "Superficies blancas: tarjetas, chips sobre fondo, avatar, botón secundario, círculos de acción, globos." },
+      { "name": "sombra-alta", "value": "0 2px 4px rgba(60, 30, 45, 0.05), 0 14px 34px rgba(60, 30, 45, 0.10)", "purpose": "Solo la barra de navegación flotante." },
+      { "name": "resplandor-bugambilia", "value": "0 2px 4px rgba(214, 31, 105, 0.18), 0 10px 22px rgba(214, 31, 105, 0.22)", "purpose": "Botón principal." },
+      { "name": "resplandor-nav-activa", "value": "0 8px 18px rgba(214, 31, 105, 0.32)", "purpose": "Círculo activo de la barra inferior." },
+      { "name": "halo-saludo", "value": "0 10px 30px rgba(214, 31, 105, 0.10)", "purpose": "Tarjeta de saludo con degradado." }
+    ],
+    "motion": [
+      { "name": "ease-suave", "value": "cubic-bezier(.2, .8, .2, 1)", "purpose": "Presión de botones y acciones, círculo activo de la barra, perilla del interruptor." },
+      { "name": "presion", "value": "150ms", "purpose": "Botón scale(.98) y acción rápida scale(.94) al presionar." },
+      { "name": "estado", "value": "200ms", "purpose": "Cambios de color y posición en barra, pestañas e interruptor." },
+      { "name": "bugui-flota", "value": "3.2s ease-in-out infinite", "purpose": "Flotación continua de Bugui; se apaga con prefers-reduced-motion y la opción sin animaciones." }
+    ],
+    "breakpoints": [
+      { "name": "columna", "value": "480px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de cada tarjeta o pantalla; píldora bugambilia a ancho completo.",
+      "html": "<button class=\"ds-boton\">Crear mi cuenta</button>",
+      "css": ".ds-boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; border: 0; border-radius: 999px; padding: 15px 22px; font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; font-size: 15px; background: #d61f69; color: #fff; cursor: pointer; box-shadow: 0 2px 4px rgba(214,31,105,.18), 0 10px 22px rgba(214,31,105,.22); transition: transform .15s cubic-bezier(.2,.8,.2,1), box-shadow .15s; } .ds-boton:active { transform: scale(.98); } .ds-boton:focus-visible { outline: 3px solid #d61f69; outline-offset: 2px; } .ds-boton:disabled { opacity: .4; box-shadow: none; cursor: default; }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción alternativa; píldora blanca con sombra suave.",
+      "html": "<button class=\"ds-boton-sec\">Ver más</button>",
+      "css": ".ds-boton-sec { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 40px; border: 0; border-radius: 999px; padding: 15px 22px; font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; font-size: 15px; background: #fff; color: #1f1a1d; cursor: pointer; box-shadow: 0 1px 2px rgba(60,30,45,.04), 0 8px 24px rgba(60,30,45,.06); transition: transform .15s cubic-bezier(.2,.8,.2,1); } .ds-boton-sec:active { transform: scale(.98); } .ds-boton-sec:focus-visible { outline: 3px solid #d61f69; outline-offset: 2px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtro o estado en píldora; activo en bugambilia.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-chip\">Voy</button><button class=\"ds-chip ds-chip-activo\">Comunidad UAEM</button></div>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 0; background: #f6f6f1; color: #1f1a1d; font-family: 'Poppins', system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; } .ds-chip:focus-visible { outline: 3px solid #d61f69; outline-offset: 2px; } .ds-chip-activo { background: #d61f69; color: #fff; }"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de texto sobre fondo entibiado; foco con borde bugambilia y fondo blanco.",
+      "html": "<input class=\"ds-campo\" placeholder=\"Tu colonia\" />",
+      "css": ".ds-campo { width: 100%; padding: 14px 18px; border-radius: 18px; border: 1.5px solid transparent; background: #f6f6f1; outline: none; font-family: 'Poppins', system-ui, sans-serif; font-size: 16px; color: #1f1a1d; caret-color: #d61f69; } .ds-campo::placeholder { color: #756e78; } .ds-campo:focus { border-color: #d61f69; background: #fff; }"
+    },
+    {
+      "name": "Tarjeta",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tarjeta blanca con sombra suave; las teñidas en pastel no llevan sombra.",
+      "html": "<div style=\"display:grid;gap:14px;background:#f6f6f1;padding:18px\"><section class=\"ds-tarjeta\"><h2 class=\"ds-tarjeta-t\">Hoy</h2><p style=\"margin:0;color:#6d6670;font-size:14px\">Tu avance de la semana.</p></section><section class=\"ds-tarjeta ds-tarjeta-lima\"><h2 class=\"ds-tarjeta-t\">La pancita de Bugui</h2></section></div>",
+      "css": ".ds-tarjeta { background: #fff; border-radius: 26px; padding: 20px; box-shadow: 0 1px 2px rgba(60,30,45,.04), 0 8px 24px rgba(60,30,45,.06); font-family: 'Poppins', system-ui, sans-serif; color: #1f1a1d; } .ds-tarjeta-lima { background: #e7f3cb; box-shadow: none; } .ds-tarjeta-t { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 8px; }"
+    },
+    {
+      "name": "Barra inferior",
+      "kind": "nav",
+      "refersTo": "nav-bottom",
+      "description": "Píldora blanca flotante de 5 secciones; la activa es un círculo bugambilia relleno.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-a ds-activa\" href=\"#\"><span class=\"ds-nav-ico\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/></svg></span>Inicio</a><a class=\"ds-nav-a\" href=\"#\"><span class=\"ds-nav-ico\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></svg></span>Recicla</a><a class=\"ds-nav-a\" href=\"#\"><span class=\"ds-nav-ico\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></span>Vigila</a></nav>",
+      "css": ".ds-nav { display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 6px; background: #fff; border-radius: 999px; box-shadow: 0 2px 4px rgba(60,30,45,.05), 0 14px 34px rgba(60,30,45,.10); font-family: 'Poppins', system-ui, sans-serif; max-width: 320px; } .ds-nav-a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px; text-decoration: none; color: #756e78; font-size: 10px; font-weight: 600; } .ds-nav-ico { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; transition: background .2s, color .2s, transform .2s cubic-bezier(.2,.8,.2,1); } .ds-nav-ico svg { width: 22px; height: 22px; } .ds-nav-a:hover .ds-nav-ico { background: #fde4ee; color: #8f1446; } .ds-nav-a:focus-visible { outline: 3px solid #d61f69; outline-offset: 2px; border-radius: 999px; } .ds-activa { color: #d61f69; } .ds-activa .ds-nav-ico, .ds-activa:hover .ds-nav-ico { background: #d61f69; color: #fff; box-shadow: 0 8px 18px rgba(214,31,105,.32); transform: translateY(-2px); }"
+    },
+    {
+      "name": "Pestañas",
+      "kind": "nav",
+      "refersTo": "tabs",
+      "description": "Carril blanco en píldora; la pestaña activa es una píldora rosa con tinta rosa.",
+      "html": "<div class=\"ds-pestanas\"><button class=\"ds-activo\">Reportar</button><button>Propuestas</button><button>Jornadas</button></div>",
+      "css": ".ds-pestanas { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(60,30,45,.04), 0 8px 24px rgba(60,30,45,.06); font-family: 'Poppins', system-ui, sans-serif; } .ds-pestanas button { flex: 1; border: 0; background: transparent; padding: 11px 4px; font: inherit; font-size: 13px; font-weight: 600; border-radius: 999px; color: #6d6670; cursor: pointer; transition: background .2s, color .2s; } .ds-pestanas button:focus-visible { outline: 3px solid #d61f69; outline-offset: 2px; } .ds-pestanas button.ds-activo { background: #fde4ee; color: #8f1446; }"
+    },
+    {
+      "name": "Saludo",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Hero de Inicio: degradado rosa-crema-lima, saludo, nombre en display y tres chips de vidrio; Bugui a la derecha.",
+      "html": "<section class=\"ds-saludo\"><div class=\"ds-saludo-hola\">Buenas tardes</div><h1 class=\"ds-saludo-h\">¡Hola, Ana!</h1><div class=\"ds-saludo-chips\"><span>3.5 kg este mes</span><span>35 puntos</span><span>Brote</span></div></section>",
+      "css": ".ds-saludo { border-radius: 30px; padding: 20px 20px 18px; min-height: 160px; background: linear-gradient(135deg, #fde0ec 0%, #fdeedd 48%, #e8f4cc 100%); box-shadow: 0 10px 30px rgba(214,31,105,.10); font-family: 'Poppins', system-ui, sans-serif; color: #1f1a1d; display: flex; flex-direction: column; justify-content: flex-end; } .ds-saludo-hola { font-size: 13px; font-weight: 600; color: #8f1446; } .ds-saludo-h { font-size: 32px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; margin: 6px 0 14px; } .ds-saludo-chips { display: flex; flex-wrap: wrap; gap: 6px; } .ds-saludo-chips span { background: rgba(255,255,255,.85); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; }"
+    },
+    {
+      "name": "Acción rápida",
+      "kind": "custom",
+      "refersTo": "quick-action",
+      "description": "Círculo pastel de 64px con icono de línea en su tinta y etiqueta debajo.",
+      "html": "<div style=\"display:grid;grid-template-columns:repeat(2,96px);gap:8px\"><a class=\"ds-accion\" href=\"#\"><span class=\"ds-accion-ico ds-t-lima\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/></svg></span>¿Dónde va?</a><a class=\"ds-accion\" href=\"#\"><span class=\"ds-accion-ico ds-t-rosa\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z\"/><path d=\"M17 9a4 4 0 0 1 0 6\"/><path d=\"M7 14v4\"/></svg></span>Reportar</a></div>",
+      "css": ".ds-accion { display: flex; flex-direction: column; align-items: center; gap: 7px; text-decoration: none; color: #1f1a1d; font-family: 'Poppins', system-ui, sans-serif; font-size: 12.5px; font-weight: 600; text-align: center; line-height: 1.2; } .ds-accion-ico { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 1px 2px rgba(60,30,45,.04), 0 8px 24px rgba(60,30,45,.06); transition: transform .15s cubic-bezier(.2,.8,.2,1); } .ds-accion-ico svg { width: 26px; height: 26px; } .ds-accion:active .ds-accion-ico { transform: scale(.94); } .ds-accion:focus-visible { outline: 3px solid #d61f69; outline-offset: 2px; border-radius: 12px; } .ds-t-lima { background: #e7f3cb; color: #3f5a10; } .ds-t-rosa { background: #fde4ee; color: #8f1446; }"
+    },
+    {
+      "name": "Fila Ahora",
+      "kind": "custom",
+      "refersTo": "row-now",
+      "description": "Fila teñida con icono en círculo blanco, título y detalle en la tinta del pastel.",
+      "html": "<a class=\"ds-fila ds-fila-crema\" href=\"#\"><span class=\"ds-fila-ico\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></span><span style=\"flex:1\"><b>Tablero público</b><span class=\"ds-fila-d\">Mira los reportes y propuestas de todos</span></span><svg class=\"ds-fila-fl\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-fila { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 22px; text-decoration: none; font-family: 'Poppins', system-ui, sans-serif; } .ds-fila-crema { background: #fdecd9; color: #6e4310; } .ds-fila-ico { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.85); display: grid; place-items: center; flex: none; } .ds-fila-ico svg, .ds-fila-fl { width: 20px; height: 20px; flex: none; } .ds-fila-fl { opacity: .7; } .ds-fila b { display: block; font-size: 14.5px; font-weight: 600; } .ds-fila-d { display: block; font-size: 13px; opacity: .85; } .ds-fila:focus-visible { outline: 3px solid #d61f69; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La compañera de colonia",
+    "overview": "Morelos Circular es una compañera diaria, suave y amable: te saluda por tu nombre junto a Bugui, te enseña de un vistazo cómo vas hoy y deja las cuatro acciones de todos los días a un toque. Los colores de la campaña (verde lima y bugambilia) se usan en versión pastel para casi todo y en versión plena solo para lo que se toca o lo que importa. El suelo es un blanco apenas entibiado; encima flotan tarjetas blancas muy redondas con sombra difusa, filas teñidas en pastel y botones en forma de píldora o círculo.\n\nLa densidad es de app de bolsillo: una sola columna de 480px como máximo, márgenes de 18px, bloques separados por 14 a 18px y números grandes en Poppins Bold para que el avance se lea en dos segundos, de pie y con prisa. Bugui es parte del sistema visual, no un adorno: aparece en el saludo, en su tarjeta de pancita y en el clóset, y es lo único que se mueve por sí solo.\n\nEste mundo reemplaza al anterior, plano en lima y negro con tarjetas iguales. Ese tablero de tarjetas idénticas y planas es el anti-referente confirmado.",
+    "keyCharacteristics": [
+      "Colores de campaña en pastel; bugambilia plena solo para acción, selección y la palabra clave del título.",
+      "Tarjetas blancas de esquinas muy redondas (26px) con sombra suave cálida; las tarjetas teñidas no llevan sombra.",
+      "Todo lo tocable es píldora (999px) o círculo.",
+      "Poppins local (400 a 700) en toda la app; números en 700 con tracking negativo.",
+      "Iconos de línea dibujados (trazo 1.8, puntas redondas) dentro de círculos pastel.",
+      "Barra de navegación flotante en píldora blanca; la sección activa es un círculo bugambilia relleno."
+    ],
+    "rules": [
+      { "name": "The Pareja Rule", "body": "Un fondo pastel siempre lleva su tinta del mismo matiz para texto e iconos (rosa con rosa-tinta, crema con crema-tinta). Nunca texto gris ni negro sobre pastel teñido salvo en los datos de rejilla, que usan texto.", "section": "colors" },
+      { "name": "The Bugambilia Reservada Rule", "body": "La bugambilia plena marca solo lo accionable o lo seleccionado, más una palabra clave por título. Si aparece en un fondo decorativo, sobra.", "section": "colors" },
+      { "name": "The Cifra Grande Rule", "body": "El dato que importa se escribe grande y en 700; su contexto va pequeño, en 500 y en suave, en la misma línea o justo debajo.", "section": "typography" },
+      { "name": "The Blanco Flota, Pastel Descansa Rule", "body": "Una tarjeta blanca lleva --sombra; la misma tarjeta teñida (menta, lima, lavanda, crema, rosa) pierde la sombra. Nunca sombra sobre pastel.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar bugambilia plena solo en botón principal, selección activa, foco y la palabra clave del título.",
+      "Do emparejar cada pastel con su tinta (rosa-tinta, crema-tinta, lavanda-tinta, lima-tinta, menta-tinta) para texto e iconos.",
+      "Do dar sombra suave a las superficies blancas y quitarla a las teñidas.",
+      "Do hacer todo lo tocable en píldora (999px) o círculo, con al menos 40px de alto (44px en la barra y botones redondos).",
+      "Do dibujar los iconos como línea de 24px de caja, trazo 1.8, puntas y uniones redondas, en currentColor.",
+      "Do mantener visible el foco: contorno bugambilia de 3px con 2px de separación.",
+      "Do respetar \"letra grande\", \"sin animaciones\" y prefers-reduced-motion en cualquier pantalla nueva."
+    ],
+    "donts": [
+      "Don't volver al tablero plano de lima y negro con tarjetas iguales; ese mundo fue reemplazado.",
+      "Don't usar texto blanco sobre lima; la lima lleva texto.",
+      "Don't poner sombra sobre tarjetas pastel ni usar sombras duras desplazadas.",
+      "Don't usar negro puro ni gris neutro; los neutros son ciruela cálidos.",
+      "Don't añadir degradados fuera del saludo y la tarjeta para compartir.",
+      "Don't cargar fuentes desde internet; Poppins vive en la app para funcionar sin conexión."
+    ]
+  }
+}

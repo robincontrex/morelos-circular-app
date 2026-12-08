@@ -177,7 +177,7 @@ function Entrega() {
       {!persona && (
         <>
           <div id="lector-qr" style={{ width: '100%', borderRadius: 16, overflow: 'hidden', display: escaneando ? 'block' : 'none' }} />
-          {!escaneando && <button className="boton" onClick={escanear}>📷 Escanear código de la persona</button>}
+          {!escaneando && <button className="boton" onClick={escanear}>Escanear código de la persona</button>}
           {escaneando && <button className="boton secundario" style={{ marginTop: 8 }} onClick={() => { lector.current?.stop().catch(() => {}); setEscaneando(false) }}>Cancelar</button>}
         </>
       )}

@@ -158,7 +158,7 @@ h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 26px 0 
 details summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 details summary > svg { width: 20px; height: 20px; flex: none; color: var(--suave); transition: transform .2s; }
 details[open] summary > svg { transform: rotate(90deg); }
-.tabla-caja { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tabla-caja { overflow-x: auto; -webkit-overflow-scrolling: touch; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 24px; }
 details summary::-webkit-details-marker { display: none; }
 
 /* ───── Inicio: saludo, acciones rápidas, anillo de hoy y filas de "Ahora" ───── */
@@ -274,7 +274,7 @@ details summary::-webkit-details-marker { display: none; }
 .wrapped-dato b { font-size: 26px; display: block; }
 .wrapped-insignias { font-size: 28px; }
 .tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
-.tabla th, .tabla td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--linea); white-space: nowrap; }
+.tabla th, .tabla td { text-align: left; padding: 10px 4px; font-size: 12px; border-bottom: 1px solid var(--linea); white-space: nowrap; }
 .tabla th { color: var(--suave); font-weight: 500; }
 
 /* ───── Clóset de Bugui ───── */
@@ -311,7 +311,7 @@ html.sin-animaciones *, html.sin-animaciones *::before, html.sin-animaciones *::
 .muestra.activo { border-color: var(--bugambilia); box-shadow: 0 0 0 2px #fff inset; }
 .interruptor { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
 .interruptor:last-child { border-bottom: 0; }
-.interruptor input { appearance: none; -webkit-appearance: none; width: 50px; height: 30px; border-radius: 999px; background: #e4dfe3; position: relative; flex: none; cursor: pointer; transition: background .2s; margin: 0; }
+.interruptor input { appearance: none; -webkit-appearance: none; width: 50px; height: 30px; border-radius: 999px; background: #8f8892; position: relative; flex: none; cursor: pointer; transition: background .2s; margin: 0; }
 .interruptor input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(31,26,29,.25); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
 .interruptor input:checked { background: var(--bugambilia); }
 .interruptor input:checked::after { transform: translateX(20px); }
