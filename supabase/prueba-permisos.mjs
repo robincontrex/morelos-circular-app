@@ -16,7 +16,7 @@ alter default privileges in schema public grant all on functions to anon, authen
 await db.exec(fs.readFileSync(process.argv[2],'utf8').replace('create extension if not exists pgcrypto;',''))
 await db.exec(fs.readFileSync(process.argv[3],'utf8'))
 const A='00000000-0000-0000-0000-00000000000a', B='00000000-0000-0000-0000-00000000000b', E='00000000-0000-0000-0000-00000000000e'
-await db.exec(`insert into auth.users(id,email) values ('${A}','a@x.com'),('${B}','b@x.com'),('${E}','e@x.com'); alter table perfiles disable trigger cuidar_perfil; update perfiles set rol='equipo' where id='${E}'; alter table perfiles enable trigger cuidar_perfil;`)
+await db.exec(`insert into auth.users(id,email) values ('${A}','a@x.com'),('${B}','b@x.com'),('${E}','e@x.com'); update perfiles set rol='equipo' where id='${E}';`)
 const como = async (uid, sql) => { try { await db.exec(`set role authenticated; select set_config('test.uid','${uid}',false);`); const r = await db.query(sql); await db.exec('reset role'); return r.rows } catch (e) { await db.exec('reset role'); return 'ERR: ' + e.message } }
 const ok = (n, c) => console.log((c ? 'PASS ' : 'FAIL ') + n)
 const ver = async (uid, sql) => console.log('   ', JSON.stringify(await como(uid, sql)).slice(0,200))
@@ -51,3 +51,4 @@ ok('contar_ia 1 y 2', (await como(A, `select contar_ia() n`))[0].n === 1 && (awa
 ok('B no ve perfiles ajenos', (await como(B, `select * from perfiles`)).length === 1)
 ok('tablero no negativo', (await como(B, `select max_dias_sin_respuesta from tablero`))[0].max_dias_sin_respuesta >= 0)
 ok('anon no lee premios con código', (await como('', `select * from premios`)).length === 0)
+ok('A no se sube a equipo', (await como(A, `update perfiles set rol='equipo' where id='${A}' returning rol`))[0]?.rol === 'usuario')

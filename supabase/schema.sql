@@ -48,10 +48,12 @@ drop policy if exists perfil_editar on perfiles;
 create policy perfil_editar on perfiles for update using (id = auth.uid()) with check (id = auth.uid());
 
 -- Nadie se sube de rol solo: el rol y es_uaem solo los cambia el equipo.
+-- Sin security definer a propósito: current_user debe ser quien hace el cambio.
 create or replace function public.cuidar_perfil() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql security invoker set search_path = public as $$
 begin
-  if not es_equipo() then
+  -- El SQL Editor de Supabase (postgres) sí puede cambiar roles; las personas desde la app no.
+  if current_user not in ('postgres', 'supabase_admin', 'service_role') and not es_equipo() then
     new.rol := old.rol;
     new.es_uaem := old.es_uaem;
     -- Los accesorios solo se ganan canjeando puntos (canjear() marca mc.canje)

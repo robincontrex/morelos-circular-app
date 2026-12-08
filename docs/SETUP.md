@@ -21,7 +21,7 @@ Son unos 20 minutos. Solo se hace una vez.
 2. **Email** ya viene activo. Así es como funciona el código por correo.
 3. Ve a **Authentication → URL Configuration**:
    - En **Site URL** pon `https://robincontrex.github.io/morelos-circular-app/`.
-   - En **Redirect URLs** agrega la misma dirección.
+   - En **Redirect URLs** agrega la misma dirección y también `http://localhost:5174` (para probar en tu compu).
 4. Ve a **Authentication → Emails → Magic Link** y asegúrate de que el correo incluya el código: `{{ .Token }}`. Por ejemplo, puedes poner este texto: `Tu código para entrar a Morelos Circular es: {{ .Token }}`.
 5. Opcional: entrar con Google. Requiere crear credenciales en Google Cloud (es gratis, pero son más pasos). Si no lo activas, el botón de Google no va a funcionar, pero el código por correo sí.
 
@@ -38,12 +38,21 @@ Son unos 20 minutos. Solo se hace una vez.
 8. En la configuración de la función deja **Verify JWT** activado. La función además revisa que la persona tenga cuenta y le pone un límite de 30 fotos al día, para que nadie gaste la cuota gratis de Gemini.
 
 ## 5. Conectar la app con Supabase
-1. En Supabase ve a **Project Settings → API**. Copia el **Project URL** y la **anon public key**.
+1. En Supabase da clic en **Connect** (arriba) o ve a **Project Settings → API Keys**. Copia el **Project URL** y la clave **publishable** (empieza con `sb_publishable_`) o, si te aparece, la **anon public**.
    - Estas dos sí pueden ser públicas: la seguridad la dan las reglas de la base de datos.
+   - **Nunca** copies la clave **secret** ni la **service_role**.
 2. En GitHub abre el repositorio `morelos-circular-app` y ve a **Settings → Secrets and variables → Actions → New repository secret**. Crea estos dos:
    - `VITE_SUPABASE_URL`, con el Project URL;
    - `VITE_SUPABASE_ANON_KEY`, con la anon key.
 3. Ve a **Actions → Publicar en GitHub Pages → Run workflow**. En 1 o 2 minutos la app queda actualizada.
+
+## 5b. Probar en tu compu antes de publicar (opcional)
+1. En la carpeta de la app crea un archivo `.env.local` con:
+   ```
+   VITE_SUPABASE_URL=tu Project URL
+   VITE_SUPABASE_ANON_KEY=tu clave publishable o anon
+   ```
+2. Corre `npm run dev` y abre `http://localhost:5174`. Este archivo no se sube a GitHub.
 
 ## 6. Hacerte del equipo (para usar el panel)
 1. Abre la app y crea tu cuenta con tu correo.
